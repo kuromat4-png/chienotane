@@ -121,6 +121,15 @@ svg.game{touch-action:none;display:block;overflow:visible}
 .pz .t.sel{z-index:4;box-shadow:inset 0 0 0 4px var(--ink)}
 .thumb{width:58px;height:58px;border-radius:6px;box-shadow:0 2px 0 var(--line);display:block}
 
+.jwrap{position:relative;width:100%;height:100%;touch-action:none}
+.jboard{position:absolute;border-radius:6px;background:var(--card) center/100% 100% no-repeat;box-shadow:inset 0 0 0 2px var(--line),0 3px 0 var(--line)}
+.jboard.ghost{background-color:var(--card)}
+.jboard.ghost::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.62);border-radius:6px}
+.jboard.full::after{display:none}
+.jp{position:absolute;touch-action:none;transform-origin:center;filter:drop-shadow(0 2px 2px rgba(35,55,59,.28));transition:left .22s,top .22s,transform .22s}
+.jp.drag{z-index:9;transition:none;filter:drop-shadow(0 8px 10px rgba(35,55,59,.38))}
+.jp.set{z-index:1;filter:none;pointer-events:none}
+.jp.back{transition:left .25s,top .25s,transform .25s}
 /* writing */
 .t-box{fill:#fff;stroke:var(--line);stroke-width:1}
 .t-cross{stroke:var(--line);stroke-width:.8;stroke-dasharray:2 2.6;fill:none}
@@ -303,7 +312,7 @@ const KEY='chienotane.v1';
 const GAMES={
   maze:{name:'めいろ',max:6,up:2},
   diff:{name:'まちがいさがし',max:6,up:2},
-  puzzle:{name:'パズル',max:6,up:2},
+  puzzle:{name:'パズル',max:7,up:1},
   kana:{name:'ひらがな',max:3,up:8},
   num:{name:'すうじ',max:4,up:3},
   clock:{name:'とけい',max:3,up:3}
@@ -591,38 +600,106 @@ function makePic(){
   const subs=shuffle(P.sub);x.font='104px '+EF;[[100,112],[500,112],[100,492],[500,492]].forEach((p,i)=>x.fillText(subs[i%subs.length],p[0],p[1]));
   x.strokeStyle='#fff';x.lineWidth=18;x.strokeRect(9,9,582,582);
   let url='';try{url=cv.toDataURL('image/jpeg',.86);}catch(e){}
-  return url;
+  return{url,cv};
 }
 function gamePuzzle(api){
-  const dim=[[2,2],[3,2],[3,3],[4,3],[4,4],[5,4]][api.lv-1],c=dim[0],r=dim[1],n=c*r,url=makePic();
-  api.prompt('えを もとに もどそう','絵を、元に戻そう');
-  const board=h('div',{class:'board pz'});
-  let pos;do{pos=shuffle(Array.from({length:n},(_,i)=>i));}while(pos.some((sl,t)=>sl===t));
-  let sel=null,fin=false;
-  const tiles=[];
-  const place=t=>{const el=tiles[t],sl=pos[t];el.style.left=(sl%c)*100/c+'%';el.style.top=Math.floor(sl/c)*100/r+'%';el.classList.toggle('ok',sl===t);};
-  function swap(a,b){const x=pos[a];pos[a]=pos[b];pos[b]=x;place(a);place(b);
-    if(pos.every((sl,t)=>sl===t)){fin=true;sfx.ok();api.later(()=>api.done(0),1100);}else sfx.tick();}
-  for(let t=0;t<n;t++){
-    const el=h('div',{class:'t'});
-    el.style.width=100/c+'%';el.style.height=100/r+'%';el.style.backgroundImage=`url(${url})`;el.style.backgroundSize=`${c*100}% ${r*100}%`;
-    el.style.backgroundPosition=`${c>1?(t%c)/(c-1)*100:0}% ${r>1?Math.floor(t/c)/(r-1)*100:0}%`;
-    tiles.push(el);board.append(el);
-    let sx=0,sy=0,moved=false,pid=null;
-    const reset=()=>{pid=null;el.classList.remove('drag');el.style.transform='';};
-    el.addEventListener('pointerdown',e=>{if(fin||pos[t]===t)return;e.preventDefault();pid=e.pointerId;try{el.setPointerCapture(pid);}catch(_){}sx=e.clientX;sy=e.clientY;moved=false;});
-    el.addEventListener('pointermove',e=>{if(pid!==e.pointerId)return;const dx=e.clientX-sx,dy=e.clientY-sy;
-      if(!moved&&Math.hypot(dx,dy)>8){moved=true;el.classList.add('drag');if(sel!==null){tiles[sel].classList.remove('sel');sel=null;}}
-      if(moved)el.style.transform=`translate(${dx}px,${dy}px) scale(1.05)`;});
-    el.addEventListener('pointerup',e=>{if(pid!==e.pointerId)return;const was=moved;reset();
-      if(!was){if(sel===null){sel=t;el.classList.add('sel');}else if(sel===t){sel=null;el.classList.remove('sel');}else{const a=sel;tiles[a].classList.remove('sel');sel=null;swap(a,t);}return;}
-      const rc=board.getBoundingClientRect(),cx=Math.floor((e.clientX-rc.left)/rc.width*c),cy=Math.floor((e.clientY-rc.top)/rc.height*r);
-      if(cx<0||cy<0||cx>=c||cy>=r)return;const o=pos.indexOf(cy*c+cx);if(o===t||pos[o]===o)return;swap(t,o);});
-    el.addEventListener('pointercancel',reset);
+  const L=[[3,1],[3,0],[4,1],[4,0],[5,1],[5,0],[6,0]][Math.min(api.lv,7)-1],n=L[0],ghost=!!L[1];
+  const P=makePic(),src=P.cv,S=600/n,M=S*.25;
+  api.prompt('ピースを えに はめよう','ピースを、絵に、はめよう');
+  /* edge directions: +1 = knob toward higher row/col */
+  const H=[],V=[];
+  for(let r=0;r<=n;r++){H.push([]);V.push([]);for(let c=0;c<=n;c++){H[r].push(r>0&&r<n?(Math.random()<.5?1:-1):0);V[r].push(c>0&&c<n?(Math.random()<.5?1:-1):0);}}
+  function edge(x,p0,p1,sign){
+    const dx=p1[0]-p0[0],dy=p1[1]-p0[1],nx=dy,ny=-dx;
+    const P=(u,v)=>[p0[0]+dx*u+nx*v*sign,p0[1]+dy*u+ny*v*sign];
+    if(!sign){x.lineTo(p1[0],p1[1]);return;}
+    let a=P(.36,0);x.lineTo(a[0],a[1]);
+    let c1=P(.40,.05),c2=P(.29,.23),e=P(.50,.23);x.bezierCurveTo(c1[0],c1[1],c2[0],c2[1],e[0],e[1]);
+    c1=P(.71,.23);c2=P(.60,.05);e=P(.64,0);x.bezierCurveTo(c1[0],c1[1],c2[0],c2[1],e[0],e[1]);
+    x.lineTo(p1[0],p1[1]);
   }
-  for(let t=0;t<n;t++)place(t);
-  stage.replaceChildren(board);
-  foot.replaceChildren(h('div',{class:'note'},'みほん',h('img',{class:'thumb',src:url,alt:'かんせいした え'})));
+  function shape(x,r,c){
+    const a=[M,M],b=[M+S,M],d=[M+S,M+S],f=[M,M+S];
+    x.beginPath();x.moveTo(a[0],a[1]);
+    edge(x,a,b,-H[r][c]);edge(x,b,d,V[r][c+1]);edge(x,d,f,H[r+1][c]);edge(x,f,a,-V[r][c]);x.closePath();
+  }
+  const pieces=[];
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+    const cv=document.createElement('canvas');cv.width=cv.height=Math.round(S+2*M);
+    const x=cv.getContext('2d');shape(x,r,c);x.save();x.clip();
+    x.drawImage(src,c*S-M,r*S-M,S+2*M,S+2*M,0,0,S+2*M,S+2*M);x.restore();
+    shape(x,r,c);x.lineWidth=S*.025;x.strokeStyle='rgba(255,255,255,.85)';x.stroke();
+    cv.className='jp';pieces.push({r,c,el:cv,placed:false,slot:-1});
+  }
+  const wrap=h('div',{class:'jwrap'}),board=h('div',{class:'jboard'+(ghost?' ghost':'')});
+  board.style.backgroundImage=ghost?`url(${P.url})`:'';
+  wrap.append(board);pieces.forEach(p=>wrap.append(p.el));
+  stage.replaceChildren(wrap);
+  const left=h('b',null,String(n*n));
+  foot.replaceChildren(h('div',{class:'note'},api.lv<7?h('img',{class:'thumb',src:P.url,alt:'かんせいした え'}):null,'のこり',left,'こ'));
+  let queue=shuffle(pieces.slice()),tray=[],G={},miss=0,fin=false;
+  function layout(){
+    const W=stage.clientWidth,Hh=stage.clientHeight;if(!W||!Hh)return;
+    const side=W>Hh*1.2;
+    let B=side?Math.min(Hh,W*.62):Math.min(W,Hh*.66);
+    const cell=B/n,pf=cell*1.5;
+    const tx=side?B+12:0,ty=side?0:B+10,tw=side?W-B-12:W,th=side?Hh:Hh-B-10;
+    let slot=Math.min(pf,th,tw),cols=1,rows=1;
+    const want=Math.min(6,n*n);
+    for(;slot>34;slot-=2){cols=Math.max(1,Math.floor(tw/slot));rows=Math.max(1,Math.floor(th/slot));if(cols*rows>=want)break;}
+    cols=Math.max(1,Math.floor(tw/slot));rows=Math.max(1,Math.floor(th/slot));
+    const K=Math.min(8,cols*rows);
+    const used=Math.min(K,cols),gx=(tw-used*slot)/2;
+    G={B,cell,pf,bx:side?0:(W-B)/2,by:0,slot,cols,K,tx:tx+gx,ty,k:Math.min(1,slot*.94/pf)};
+    board.style.cssText+=`;left:${G.bx}px;top:${G.by}px;width:${B}px;height:${B}px;`;
+    for(const p of pieces){p.el.style.width=p.el.style.height=pf+'px';}
+    while(tray.length>K){const p=tray.pop();p.slot=-1;queue.unshift(p);}
+    refill();
+    for(const p of pieces)put(p);
+  }
+  function refill(){
+    const used=new Set(tray.map(p=>p.slot));
+    while(tray.length<G.K&&queue.length){let s=0;while(used.has(s))s++;const p=queue.shift();p.slot=s;used.add(s);tray.push(p);}
+  }
+  function put(p,anim){
+    const el=p.el;
+    if(p.placed){el.style.left=(G.bx+p.c*G.cell-G.cell*.25)+'px';el.style.top=(G.by+p.r*G.cell-G.cell*.25)+'px';el.style.transform='none';el.hidden=false;return;}
+    if(p.slot<0){el.hidden=true;return;}
+    el.hidden=false;
+    const cx=G.tx+(p.slot%G.cols+.5)*G.slot,cy=G.ty+(Math.floor(p.slot/G.cols)+.5)*G.slot;
+    el.style.left=(cx-G.pf/2)+'px';el.style.top=(cy-G.pf/2)+'px';el.style.transform=`scale(${G.k})`;
+  }
+  for(const p of pieces){
+    const el=p.el;let pid=null,ox=0,oy=0;
+    el.addEventListener('pointerdown',e=>{
+      if(fin||p.placed||pid!==null)return;e.preventDefault();pid=e.pointerId;try{el.setPointerCapture(pid);}catch(_){}
+      const rc=wrap.getBoundingClientRect();ox=rc.left;oy=rc.top;
+      el.classList.add('drag');el.style.transform='none';
+      el.style.left=(e.clientX-ox-G.pf/2)+'px';el.style.top=(e.clientY-oy-G.pf/2-G.cell*.35)+'px';
+    });
+    el.addEventListener('pointermove',e=>{if(pid!==e.pointerId)return;
+      el.style.left=(e.clientX-ox-G.pf/2)+'px';el.style.top=(e.clientY-oy-G.pf/2-G.cell*.35)+'px';});
+    const end=e=>{
+      if(pid!==e.pointerId)return;pid=null;el.classList.remove('drag');
+      const x=parseFloat(el.style.left),y=parseFloat(el.style.top);
+      const tx=G.bx+p.c*G.cell-G.cell*.25,ty=G.by+p.r*G.cell-G.cell*.25;
+      const cx=x+G.pf/2,cy=y+G.pf/2,onBoard=cx>G.bx&&cx<G.bx+G.B&&cy>G.by&&cy<G.by+G.B;
+      if(Math.hypot(x-tx,y-ty)<G.cell*.42){
+        p.placed=true;tray=tray.filter(q=>q!==p);p.slot=-1;el.classList.add('set');
+        refill();for(const q of pieces)put(q);
+        const rest=pieces.filter(q=>!q.placed).length;left.textContent=String(rest);
+        if(!rest){fin=true;sfx.ok();board.classList.add('full');board.style.backgroundImage=`url(${P.url})`;api.later(()=>api.done(miss),1300);}
+        else sfx.tick();
+      }else{
+        if(onBoard&&e.type==='pointerup'){miss++;sfx.no();}
+        el.classList.add('back');put(p);setTimeout(()=>el.classList.remove('back'),260);
+      }
+    };
+    el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  }
+  layout();
+  const ro=()=>{if(api.alive())layout();else window.removeEventListener('resize',ro);};
+  window.addEventListener('resize',ro);
 }
 
 /* ---------- かく（なぞり・じゆう） ---------- */
