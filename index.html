@@ -66,7 +66,9 @@ p{margin:0}
 .tile .paper .glyph{font-family:var(--f-kaku);font-size:clamp(34px,11vw,72px);line-height:1}
 .tile .name{font-size:clamp(13px,3.8vw,21px);font-weight:900;text-align:center;white-space:nowrap}
 .tile:active .paper{transform:translateY(3px);box-shadow:0 1px 0 rgba(35,55,59,.16)}
-.tile:disabled{opacity:.4}
+.tile:disabled,.tile.rest{opacity:.4}
+.auto.rest{opacity:.35}
+.rest-note{font-size:12px;font-weight:500;color:var(--ink-soft);line-height:1.5}
 .parent-link{align-self:center;margin-top:auto;padding:8px 14px;font-size:12px;font-weight:500;color:var(--ink-soft)}
 
 /* ---------- play ---------- */
@@ -202,6 +204,8 @@ svg.game{touch-action:none;display:block;overflow:visible}
 .cdots i.cur{background:#fff;box-shadow:0 0 0 2.5px var(--c)}
 .freepick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;max-width:640px}
 #foot:empty{min-height:0}
+.p-card input,.p-card select,input,textarea{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default;touch-action:auto}
+input.p-sel{font-size:16px;width:100%;max-width:320px}
 .p-sel{font:inherit;font-weight:700;min-height:42px;padding:0 10px;border-radius:8px;border:2px solid var(--line);background:#fff;color:var(--ink);max-width:100%}
 
 /* question layouts */
@@ -443,6 +447,7 @@ svg.jmap{width:100%;height:100%;overflow:hidden;background:#DDEEF7;border-radius
       <div id="plant"></div>
       <div class="grow-txt">
         <p id="growMsg"></p>
+        <p class="rest-note" id="restNote" hidden>おとなの かたへ：きょうの あそぶ量の上限に なりました。上限は、いちばん下の「おとなのひとへ」を長押しして変えられます。</p>
         <div class="dots" id="seedDots" aria-hidden="true"></div>
         <div class="week" id="week" aria-hidden="true"></div>
         <div class="hbtns"><button class="auto" id="btnCourse" type="button">きょうの 10ぷん</button><button class="auto sub" id="btnEhon" type="button"><span class="emo">📖</span> えほん</button></div>
@@ -723,8 +728,9 @@ function renderHome(){
   'げかすもきどに'.split('').forEach((lab,i)=>{const key=ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()-dow+i));
     wk.append(h('i',{class:(S.stamps[key]?'on ':'')+(i===dow?'today':'')},lab));});
   $('#gardenN').textContent=S.flowers.length;
-  for(const t of document.querySelectorAll('#tiles .tile'))t.disabled=rest&&!GAMES[t.dataset.g].free;
-  $('#btnEhon').disabled=rest;
+  for(const t of document.querySelectorAll('#tiles .tile'))t.classList.toggle('rest',rest&&!GAMES[t.dataset.g].free);
+  $('#btnEhon').classList.toggle('rest',rest);
+  $('#restNote').hidden=!rest;
 }
 function goHome(){gen++;hush();curGame=null;if(S.set.music)BGM.start();stage.replaceChildren();foot.replaceChildren();$('#done').hidden=true;show('home');renderHome();}
 /* ---- きょうの10ぷん ---- */
@@ -747,7 +753,7 @@ const dead=new Promise(()=>{});
 function startGame(id,opts){
   rollDay();
   const inCourse=!!(opts&&opts.course);
-  if(limitReached()&&!inCourse&&!GAMES[id].free){goHome();say('今日はここまで。また明日遊ぼうね');return;}
+  if(limitReached()&&!inCourse&&!GAMES[id].free){goHome();say('きょうのお花は、ぜんぶ咲いたよ。また明日、いっしょに遊ぼうね');const n=$('#restNote');n.classList.remove('wob');void n.offsetWidth;n.classList.add('wob');return;}
   gen++;const my=gen;curGame=id;curOpts=opts||{};backTo=null;if(TEST)window.__solve=null;
   $('#done').hidden=true;show('play');$('#play').style.setProperty('--c',`var(--c-${GAMES[id].col})`);renderCdots();
   stage.replaceChildren();foot.replaceChildren();
@@ -2483,7 +2489,7 @@ function renderParent(){
   resetBtn.onclick=()=>{if(!armed){armed=true;resetBtn.textContent='もう一度おすと 消えます';return;}S=fresh();save();renderParent();renderHome();};
   const test=()=>say('こんにちは。この声で読みます。');
   const vs=jaVoices();
-  const nickIn=h('input',{id:'nick',class:'p-sel',type:'text',maxlength:12,placeholder:'れい：〇〇ちゃん',value:S.set.nick||''});nickIn.onchange=()=>{S.set.nick=nickIn.value.trim();save();};
+  const nickIn=h('input',{id:'nick',class:'p-sel',type:'text',maxlength:12,placeholder:'れい：〇〇ちゃん',value:S.set.nick||''});const saveNick=()=>{S.set.nick=nickIn.value.trim();save();};nickIn.oninput=saveNick;nickIn.onchange=saveNick;['pointerdown','touchstart'].forEach(ev=>nickIn.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
   const sel=h('select',{id:'homePref',class:'p-sel'},h('option',{value:0},'えらばない'),PN.map((n,i)=>i?h('option',{value:i},n):null));
   sel.value=String(S.set.home||0);sel.onchange=()=>{S.set.home=+sel.value;save();};
   const todayList=ORDER.filter(id=>S.day.plays[id]).map(id=>`${GAMES[id].name}×${S.day.plays[id]}`).join('、');
