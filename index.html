@@ -263,6 +263,10 @@ input.p-sel{font-size:16px;width:100%;max-width:320px}
 .rby{font-size:clamp(12px,3.4cqw,17px);color:var(--ink-soft);font-weight:500}
 .listen{display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px}
 .listen .ear{font-size:min(36cqw,36cqh,180px);line-height:1.1;animation:pop .4s ease-out}
+.qbig{font-family:var(--f-kaku);font-size:clamp(34px,11cqw,72px);font-weight:700;margin:0;text-align:center;letter-spacing:.04em}
+.qmid{font-family:var(--f-kaku);font-size:clamp(20px,6.2cqw,40px);font-weight:700;margin:0;text-align:center;background:var(--card);border-radius:12px;box-shadow:0 3px 0 var(--line);padding:12px 14px}
+.otxt{font-family:var(--f-kaku);font-size:clamp(28px,9.5vw,56px);font-weight:700;line-height:1.2}
+.otxt.w{font-size:clamp(17px,5.4vw,30px)}
 .stxt{font-family:var(--f-kaku);font-size:clamp(16px,4.6cqw,26px);line-height:1.7}
 
 /* shapes / compare / words / map */
@@ -522,42 +526,47 @@ const emo=(ch,x,y,size,extra)=>s('text',Object.assign({x,y,dy:'.35em','font-size
 /* ---------- state ---------- */
 const KEY='chienotane.v1';
 const GAMES={
-  maze:{name:'めいろ',max:6,up:2,col:'maze'},
-  diff:{name:'まちがいさがし',max:6,up:2,col:'diff'},
-  puzzle:{name:'パズル',max:7,up:1,col:'puzzle'},
+  maze:{name:'めいろ',max:9,up:2,col:'maze'},
+  diff:{name:'まちがいさがし',max:10,up:2,col:'diff'},
+  puzzle:{name:'パズル',max:8,up:1,col:'puzzle'},
   kana:{name:'ひらがな',max:3,up:8,col:'kana'},
   num:{name:'すうじ',max:4,up:3,col:'num'},
-  clock:{name:'とけい',max:3,up:3,col:'clock'},
+  clock:{name:'とけい',max:5,up:3,col:'clock'},
   word:{name:'ことば',max:4,up:3,col:'maze'},
-  flash:{name:'カード',max:3,up:4,col:'clock'},
-  dots:{name:'ドッツ',max:5,up:4,col:'kana'},
-  memory:{name:'きおく',max:6,up:2,col:'num'},
+  flash:{name:'カード',max:5,up:4,col:'clock'},
+  dots:{name:'ドッツ',max:8,up:4,col:'kana'},
+  memory:{name:'きおく',max:10,up:2,col:'num'},
   recite:{name:'あんしょう',max:3,up:4,col:'diff'},
-  shape:{name:'ずけい',max:5,up:3,col:'diff'},
-  pattern:{name:'きまり',max:5,up:3,col:'puzzle'},
-  compare:{name:'くらべる',max:5,up:3,col:'maze'},
+  shape:{name:'ずけい',max:7,up:3,col:'diff'},
+  pattern:{name:'きまり',max:7,up:3,col:'puzzle'},
+  compare:{name:'くらべる',max:6,up:3,col:'maze'},
   group:{name:'なかま',max:4,up:3,col:'kana'},
   story:{name:'おはなし',max:4,up:3,col:'num'},
   map:{name:'にほんちず',max:7,up:3,col:'maze'},
   flag:{name:'こっき',max:8,up:3,col:'clock'},
   season:{name:'きせつ',max:4,up:3,col:'kana'},
-  search:{name:'さがしもの',max:5,up:2,col:'diff'},
+  search:{name:'さがしもの',max:8,up:2,col:'diff'},
   shadow:{name:'かげえ',max:4,up:3,col:'num'},
-  connect:{name:'てんつなぎ',max:5,up:2,col:'clock'},
+  connect:{name:'てんつなぎ',max:8,up:2,col:'clock'},
   nurie:{name:'ぬりえ',max:1,up:1,col:'kana'},
-  money:{name:'おかね',max:5,up:3,col:'puzzle'},
+  money:{name:'おかね',max:7,up:3,col:'puzzle'},
   position:{name:'いち',max:5,up:3,col:'maze'},
   zukan:{name:'ずかん',max:1,up:1,col:'diff',free:1},
   ehon:{name:'えほん',max:1,up:1,col:'clock'},
-  gakki:{name:'がっき',max:5,up:2,col:'num'},
+  gakki:{name:'がっき',max:8,up:2,col:'num'},
   origami:{name:'おりがみ',max:5,up:3,col:'kana'},
   nazo:{name:'なぞなぞ',max:3,up:3,col:'clock'},
   unpitsu:{name:'せんなぞり',max:5,up:2,col:'maze'},
   english:{name:'えいご',max:4,up:3,col:'diff'},
-  kokoro:{name:'こころ',max:3,up:3,col:'kana'}
+  kokoro:{name:'こころ',max:3,up:3,col:'kana'},
+  keisan:{name:'けいさん',max:14,up:2,col:'num'},
+  ookii:{name:'おおきい かず',max:10,up:2,col:'clock'},
+  katakana:{name:'カタカナ',max:8,up:2,col:'kana'},
+  kanji:{name:'かんじ',max:8,up:2,col:'diff'},
+  suiri:{name:'すいり',max:10,up:2,col:'puzzle'}
 };
-const SECTIONS=[['あそぶ',['maze','diff','puzzle','search','shadow','connect','nurie','gakki']],['もじ・かず',['kana','unpitsu','word','num','clock','money']],['ひらめき',['flash','dots','memory','recite']],
-  ['かんがえる',['shape','origami','pattern','compare','position','group','story']],['しる・よむ',['ehon','nazo','zukan','english','kokoro','map','flag','season']]];
+const SECTIONS=[['あそぶ',['maze','diff','puzzle','search','shadow','connect','nurie','gakki']],['もじ・かず',['kana','katakana','kanji','unpitsu','word','num','keisan','ookii','clock','money']],['ひらめき',['flash','dots','memory','recite']],
+  ['かんがえる',['shape','origami','pattern','compare','position','group','suiri','story']],['しる・よむ',['ehon','nazo','zukan','english','kokoro','map','flag','season']]];
 const ORDER=SECTIONS.flatMap(x=>x[1]);
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function newDay(){return{d:today(),rounds:0,flowers:0,plays:{}};}
@@ -748,7 +757,7 @@ function goHome(){gen++;hush();curGame=null;if(S.set.music)BGM.start();stage.rep
 function leastPlayed(ids){let best=[],min=1e9;for(const id of ids){const n=S.total[id]||0;if(n<min){min=n;best=[id];}else if(n===min)best.push(id);}return pick(best);}
 function startCourse(){rollDay();let c=S.day.course;if(!c||!c.i)say(withName('さあ、きょうの10分、いっしょにはじめよう！'));
   if(!c||c.i>=c.steps.length){c=S.day.course={i:0,steps:['flash','dots','memory',leastPlayed(['shape','origami','pattern','compare','position']),leastPlayed(['group','word','story','nazo']),
-    leastPlayed(['map','flag','season','kokoro','english']),leastPlayed(['kana','num','clock','money','unpitsu']),'recite','free']};save();}
+    leastPlayed(['map','flag','season','kokoro','english']),leastPlayed(['kana','num','clock','money','unpitsu','keisan','ookii','katakana','kanji','suiri']),'recite','free']};save();}
   courseStep();}
 function courseStep(){const c=S.day.course;if(!c||c.i>=c.steps.length){goHome();return;}
   const id=c.steps[c.i];if(id==='free')showFree();else startGame(id,{auto:true,course:true});}
@@ -787,7 +796,7 @@ function finishRound(id,miss){
   gen++;
   const g=GAMES[id];
   S.total[id]=(S.total[id]||0)+1;S.day.plays[id]=(S.day.plays[id]||0)+1;S.day.rounds++;
-  if(miss<=1){S.run[id]=(S.run[id]||0)+1;S.low[id]=0;if(S.run[id]>=g.up&&S.lv[id]<g.max){S.lv[id]++;S.run[id]=0;}}
+  if(miss<=1){S.run[id]=(S.run[id]||0)+(miss===0?2:1);S.low[id]=0;if(S.run[id]>=g.up&&S.lv[id]<g.max){S.lv[id]++;S.run[id]=0;}}
   else if(miss>=4){S.run[id]=0;S.low[id]=(S.low[id]||0)+1;if(S.low[id]>=2&&S.lv[id]>1){S.lv[id]--;S.low[id]=0;}}
   else{S.low[id]=0;}
   let bloomed=null,cdone=false;const c=S.day.course;
@@ -831,7 +840,7 @@ $('#btnGardenBack').onclick=goHome;
 const MAZE_PAIRS=[['🐰','🥕','うさぎさん','にんじん'],['🐶','🦴','いぬさん','ほね','犬さん','骨'],['🐵','🍌','おさるさん','ばなな','お猿さん','バナナ'],['🐭','🧀','ねずみさん','ちーず','ねずみさん','チーズ'],
   ['🐝','🌼','はちさん','おはな','蜂さん','お花'],['🐱','🐟','ねこさん','おさかな','猫さん','お魚'],['🐻','🍯','くまさん','はちみつ'],['🐧','🧊','ぺんぎんさん','こおり','ペンギンさん','氷']];
 function gameMaze(api){
-  const n=[4,5,6,7,8,9][api.lv-1],cs=100/n,pair=pick(MAZE_PAIRS);
+  const n=[4,5,6,7,8,9,10,11,12].lv(api.lv),cs=100/n,pair=pick(MAZE_PAIRS);
   const D=[[0,-1,1,4],[1,0,2,8],[0,1,4,1],[-1,0,8,2]];
   const W=new Array(n*n).fill(15),seen=new Uint8Array(n*n),st=[0];seen[0]=1;
   while(st.length){const c=st[st.length-1],x=c%n,y=(c/n)|0;
@@ -887,7 +896,7 @@ const DIFF_SETS=[
   {bg:'#E0F2ED',flip:false,e:['⭐','🌙','☀️','☁️','🌈','⚡','❄️','🌸','🌻','🌷','🍀','🍄','🌵','🌲','🔥','💧']}
 ];
 function gameDiff(api){
-  const cfg=[[3,1],[3,2],[4,3],[4,4],[5,4],[5,5]][api.lv-1],g=cfg[0],nd=cfg[1],cs=100/g,set=pick(DIFF_SETS);
+  const cfg=[[3,1],[3,2],[4,3],[4,4],[5,4],[5,5],[5,6],[6,6],[6,7],[6,8]].lv(api.lv),g=cfg[0],nd=cfg[1],cs=100/g,set=pick(DIFF_SETS);
   const A=[];
   for(let i=0;i<g*g;i++){if(g>=4&&Math.random()<.12){A.push(null);continue;}
     A.push({e:pick(set.e),k:.56+Math.random()*.16,dx:(Math.random()-.5)*cs*.16,dy:(Math.random()-.5)*cs*.16,r:(Math.random()-.5)*16});}
@@ -949,7 +958,7 @@ function makePic(){
   return{url,cv};
 }
 function gamePuzzle(api){
-  const L=[[3,1],[3,0],[4,1],[4,0],[5,1],[5,0],[6,0]][Math.min(api.lv,7)-1],n=L[0],ghost=!!L[1];
+  const L=[[3,1],[3,0],[4,1],[4,0],[5,1],[5,0],[6,0],[7,0]][Math.min(api.lv,8)-1],n=L[0],ghost=!!L[1];
   const P=makePic(),src=P.cv,S=600/n,M=S*.25;
   api.prompt('ピースを えに はめよう','ピースを絵にはめよう');
   /* edge directions: +1 = knob toward higher row/col */
@@ -1213,7 +1222,7 @@ function gameNum(api){
   m(api);
 }
 function numCount(api){
-  const max=[5,10,15,20][api.lv-1];let qn=0,miss=0;const used=[];
+  const max=[5,10,15,20].lv(api.lv);let qn=0,miss=0;const used=[];
   const next=()=>{
     if(qn>=3){api.done(miss);return;}qn++;
     let N;do{N=1+rnd(max);}while(used.includes(N)&&used.length<max);used.push(N);
@@ -1238,7 +1247,7 @@ function numCount(api){
   next();
 }
 function numOrder(api){
-  const N=[5,10,15,20][api.lv-1];
+  const N=[5,10,15,20].lv(api.lv);
   api.prompt(`1から ${N}まで じゅんばんに おしてね`,`1から${N}まで、順番に押してね`);
   const pts=scatter(N,Math.ceil(Math.sqrt(N))),rad=Math.min(13,pts[0].s*.36);
   const svg=s('svg',{viewBox:'0 0 100 100',class:'board game card'});let want=1,miss=0;
@@ -1268,7 +1277,7 @@ function numTrace(api){
   next();
 }
 function numCompare(api){
-  const max=[5,8,10,12][api.lv-1];let qn=0,miss=0;
+  const max=[5,8,10,12].lv(api.lv);let qn=0,miss=0;
   const next=()=>{
     if(qn>=3){api.done(miss);return;}qn++;
     let a,b;do{a=1+rnd(max);b=1+rnd(max);}while(a===b||(api.lv===1&&Math.abs(a-b)<2));
@@ -1292,7 +1301,7 @@ function numCompare(api){
 const tLabel=t=>{const hh=Math.floor(t/60)%12||12,m=t%60;return m===0?`${hh}じ`:m===30?`${hh}じはん`:`${hh}じ ${m}ふん`;};
 const tSay=t=>{const hh=Math.floor(t/60)%12||12,m=t%60;return m===0?`${hh}時`:m===30?`${hh}時半`:`${hh}時${m}分`;};
 const mod720=x=>((x%720)+720)%720;
-function randTime(lv){return rnd(12)*60+(lv===1?0:lv===2?pick([0,30,30]):5*rnd(12));}
+function randTime(lv){return rnd(12)*60+(lv===1?0:lv===2?pick([0,30,30]):lv<=4?5*rnd(12):rnd(60));}
 function clockFace(lv){
   const svg=s('svg',{viewBox:'0 0 100 100',class:'board game'});
   svg.append(s('circle',{cx:50,cy:50,r:43,class:'c-face'}));
@@ -1300,7 +1309,7 @@ function clockFace(lv){
     svg.append(s('line',{x1:50+r1*Math.sin(a),y1:50-r1*Math.cos(a),x2:50+r2*Math.sin(a),y2:50-r2*Math.cos(a),class:big?'c-tick big':'c-tick'}));}
   for(let n=1;n<=12;n++){const a=n*30*Math.PI/180;
     svg.append(s('text',{x:50+30.5*Math.sin(a),y:50-30.5*Math.cos(a),dy:'.36em','text-anchor':'middle',class:'c-num'},n));
-    if(lv>=3)svg.append(s('text',{x:50+47.3*Math.sin(a),y:50-47.3*Math.cos(a),dy:'.36em','text-anchor':'middle',class:'c-min'},n*5%60));}
+    if(lv===3)svg.append(s('text',{x:50+47.3*Math.sin(a),y:50-47.3*Math.cos(a),dy:'.36em','text-anchor':'middle',class:'c-min'},n*5%60));}
   const gh=s('g',{class:'c-ghost',visibility:'hidden'},s('line',{x1:50,y1:50,x2:50,y2:17,class:'c-minute'}),s('line',{x1:50,y1:50,x2:50,y2:29,class:'c-hour'}));
   const mh=s('line',{x1:50,y1:54,x2:50,y2:17,class:'c-minute'}),hh=s('line',{x1:50,y1:53,x2:50,y2:29,class:'c-hour'});
   svg.append(gh,mh,hh,s('circle',{cx:50,cy:50,r:2.6,class:'c-cap'}));
@@ -1312,7 +1321,7 @@ function clockChoices(t,lv){
   const hh=Math.floor(t/60),m=t%60,cand=[];
   if(lv===1)cand.push(t+60,t-60,t+120,t+360,rnd(12)*60);
   else if(lv===2)cand.push(hh*60+(m?0:30),t+60,t-60,(hh+1)*60+(m?0:30));
-  else cand.push((m/5)*60+(hh*5)%60,t+5,t-5,t+60,t-60,t+30);
+  else cand.push(Math.floor(m/5)*60+(hh*5)%60,t+5,t-5,t+60,t-60,t+30,...(lv>=5?[t+1,t-1,t+10]:[]));
   const set=[t];for(const c of shuffle(cand.map(mod720)))if(set.length<3&&!set.includes(c))set.push(c);
   while(set.length<3){const c=randTime(lv);if(!set.includes(c))set.push(c);}
   return shuffle(set);
@@ -1357,7 +1366,7 @@ function clockSet(api){
   const move=a=>{
     const before=t;
     if(mode==='h'){const m=t%60;t=mod720(Math.round((a-m/2)/30)*60+m);}
-    else{mf+=dif(a,prevA)/6;prevA=a;const step=lv===2?30:5;t=mod720(Math.round(mf/step)*step);}
+    else{mf+=dif(a,prevA)/6;prevA=a;const step=lv===2?30:lv<=4?5:1;t=mod720(Math.round(mf/step)*step);}
     if(t!==before){c.set(t);sfx.tick();}
   };
   c.svg.addEventListener('pointerdown',e=>{e.preventDefault();if(locked)return;try{c.svg.setPointerCapture(e.pointerId);}catch(_){}
@@ -1452,7 +1461,7 @@ function decks(){const d=[];
 function cardFace(it){return it.e?h('div',{class:'fc-e emo'},it.e):h('div',{class:'fc-s'},s('svg',{viewBox:'0 0 100 100'},it.svg()));}
 async function gameFlash(api){
   const D=decks(),deck=D[(S.rot.flash||0)%D.length];S.rot.flash=(S.rot.flash||0)+1;save();
-  const n=Math.max(4,Math.min([10,12,15][api.lv-1],deck.it.length-2)),rate=[1.1,1.25,1.4][api.lv-1];
+  const n=Math.max(4,Math.min([10,12,15,18,20].lv(api.lv),deck.it.length-2)),rate=[1.1,1.25,1.4,1.6,1.8].lv(api.lv);
   const show=shuffle(deck.it).slice(0,n),rest=deck.it.filter(x=>!show.includes(x));
   const face=h('div',{class:'fc'}),bar=h('div',{class:'fc-bar'},h('i'));
   stage.replaceChildren(h('div',{class:'fcwrap'},face,bar));foot.replaceChildren();
@@ -1474,7 +1483,7 @@ function dotCard(n){const svg=s('svg',{viewBox:'0 0 100 100',class:'dotc'});svg.
   while(pts.length<n&&guard++<6000){const x=9+Math.random()*82,y=9+Math.random()*82;if(pts.every(p=>Math.hypot(p[0]-x,p[1]-y)>r*2.25))pts.push([x,y]);}
   pts.forEach(p=>svg.append(s('circle',{cx:p[0],cy:p[1],r,fill:'#E5484D'})));return svg;}
 async function gameDots(api){
-  const max=[10,20,30,40,50][api.lv-1],st=(S.rot.dots||0)%max;S.rot.dots=st+3;save();
+  const max=[10,20,30,40,50,60,80,100].lv(api.lv),st=(S.rot.dots||0)%max;S.rot.dots=st+3;save();
   const seq=[];for(let i=0;i<6;i++)seq.push((st+i)%max+1);
   const box=h('div',{class:'board'});stage.replaceChildren(box);foot.replaceChildren();
   await api.prompt('てんの かずを みててね','点の数を見ててね',600);
@@ -1489,7 +1498,7 @@ async function gameDots(api){
 
 /* ================= きおく ================= */
 function gameMemory(api){const m=[memWhere,memSeq,memDigits,memPairs,memColor,memSimon,memGone],f=m[(S.rot.mem||0)%m.length];S.rot.mem=(S.rot.mem||0)+1;save();return f(api);}
-async function memWhere(api){const cfg=[[2,2,2],[2,2,3],[3,3,3],[3,3,4],[3,3,5],[4,4,6]][api.lv-1],R=cfg[0],C=cfg[1],k=cfg[2],hold=[3200,3000,3000,2800,2800,2800][api.lv-1];let miss=0;
+async function memWhere(api){const cfg=[[2,2,2],[2,2,3],[3,3,3],[3,3,4],[3,3,5],[4,4,6],[4,4,7],[4,4,8],[5,5,9],[5,5,10]].lv(api.lv),R=cfg[0],C=cfg[1],k=cfg[2],hold=[3200,3000,3000,2800,2800,2800,2700,2600,2600,2500].lv(api.lv);let miss=0;
   for(let round=0;round<2;round++){
     const cells=shuffle(Array.from({length:R*C},(_,i)=>i)).slice(0,k),items=shuffle(MEMO).slice(0,k),els=[];
     const grid=h('div',{class:'mgrid board',style:`--n:${C}`});
@@ -1507,7 +1516,7 @@ async function memWhere(api){const cfg=[[2,2,2],[2,2,3],[3,3,3],[3,3,4],[3,3,5],
   }
   api.done(miss);
 }
-function memPairs(api){const np=[2,3,4,5,6,8][api.lv-1],cols=np===2?2:np===3?3:4;
+function memPairs(api){const np=[2,3,4,5,6,8,9,10,11,12].lv(api.lv),cols=np===2?2:np===3?3:4;
   const em=shuffle(MEMO).slice(0,np),deck=shuffle(em.concat(em));let open=[],found=0,bad=0,lock=false;
   api.prompt('おなじ えを 2まい みつけよう','同じ絵を2枚見つけよう');
   const grid=h('div',{class:'mgrid board',style:`--n:${cols}`}),bs=[];
@@ -1520,7 +1529,7 @@ function memPairs(api){const np=[2,3,4,5,6,8][api.lv-1],cols=np===2?2:np===3?3:4
   stage.replaceChildren(grid);foot.replaceChildren();
   if(TEST)window.__solve=()=>{window.__solve=null;em.forEach(e=>bs.filter(b=>b.textContent===e).forEach(b=>b.click()));};
 }
-async function memSimon(api){const n=api.lv>=4?3:2,len=[2,3,4,4,5,6][api.lv-1];let miss=0;
+async function memSimon(api){const n=api.lv>=4?3:2,len=[2,3,4,4,5,6,7,8,9,10].lv(api.lv);let miss=0;
   const cols=['#E5484D','#3B93CF','#F6C83B','#4FA36A','#8B6FD6','#F58A4B','#EE6FB8','#2BB5A5','#8C6E54'];
   const grid=h('div',{class:'mgrid board',style:`--n:${n}`}),pads=[];
   for(let i=0;i<n*n;i++){const b=h('button',{class:'pad',type:'button',style:`--pc:${cols[i]}`});pads.push(b);grid.append(b);}
@@ -1540,7 +1549,7 @@ async function memSimon(api){const n=api.lv>=4?3:2,len=[2,3,4,4,5,6][api.lv-1];l
     await api.cheer();}
   api.done(miss);
 }
-async function memGone(api){const k=[3,3,4,5,6,7][api.lv-1];let miss=0;
+async function memGone(api){const k=[3,3,4,5,6,7,8,9,10,10].lv(api.lv);let miss=0;
   const row=arr=>h('div',{class:'irow'},arr.map(e=>h('span',{class:'emo'},e)));
   for(let round=0;round<2;round++){const items=shuffle(MEMO).slice(0,k),gone=pick(items);
     stage.replaceChildren(row(items));foot.replaceChildren();
@@ -1623,7 +1632,7 @@ function makeStory(lv){const A=pick(ST.who);let B;do{B=pick(ST.who);}while(B===A
   if(lv>=3){t.push(`そこへ ${B[1]}が やってきて、いっしょに ${pl[2]}。`);sy.push(`そこへ、${b}がやってきて、一緒に${pl[3]}。`);
     Q('あとから きたのは だれ？','後から来たのは誰？',ST.who.filter(x=>x!==A),B,em);Q('いっしょに なにを した？','一緒に何をした？',ST.play,pl,em);}
   if(lv>=4){t.push(`かえりに ${B[1]}は ${A[1]}に ${g[1]}を くれました。`);sy.push(`帰りに、${b}は、${a}に${g[2]}をくれました。`);Q('なにを もらった？','何をもらった？',ST.gift,g,em);}
-  return{t,sy,q:shuffle(q).slice(0,[2,3,3,4][lv-1])};}
+  return{t,sy,q:shuffle(q).slice(0,[2,3,3,4].lv(lv))};}
 async function gameStory(api){const st=makeStory(api.lv);let miss=0;
   stage.replaceChildren(h('div',{class:'listen'},h('div',{class:'emo ear'},'👂'),S.set.voice?null:h('p',{class:'stxt'},st.t.join(''))));foot.replaceChildren();
   await api.prompt('おはなしを よく きいてね','お話をよく聞いてね',500);
@@ -1657,7 +1666,7 @@ function blocksSVG(hm){const R=hm.length,C=hm[0].length,a=13,b=7.5,hh=14;let x0=
         s('path',{d:`M${P(r,c+1,z+1)}L${P(r+1,c+1,z+1)}L${P(r+1,c+1,z)}L${P(r,c+1,z)}Z`,fill:'#D98A12'}),
         s('path',{d:`M${P(r,c,z+1)}L${P(r,c+1,z+1)}L${P(r+1,c+1,z+1)}L${P(r+1,c,z+1)}Z`,fill:'#FFD98A'}));}}
   const m=4;return s('svg',{viewBox:`${x0-m} ${y0-m} ${x1-x0+2*m} ${y1-y0+2*m}`},g);}
-function genBlocks(lv){const cfg=[[1,3,2,2,4],[2,2,2,3,6],[2,2,3,4,8],[3,3,3,6,11],[3,3,4,8,15]][lv-1],R=cfg[0],C=cfg[1],H=cfg[2];
+function genBlocks(lv){const cfg=[[1,3,2,2,4],[2,2,2,3,6],[2,2,3,4,8],[3,3,3,6,11],[3,3,4,8,15],[3,4,4,10,20],[4,4,4,14,28]].lv(lv),R=cfg[0],C=cfg[1],H=cfg[2];
   for(let t=0;t<400;t++){const hm=[];let sum=0;
     for(let r=0;r<R;r++){hm.push([]);for(let c=0;c<C;c++){const cap=Math.min(r?hm[r-1][c]:H,c?hm[r][c-1]:H),v=(r||c)?rnd(cap+1):1+rnd(H);hm[r].push(v);sum+=v;}}
     if(sum>=cfg[3]&&sum<=cfg[4])return{hm,sum};}
@@ -1670,7 +1679,7 @@ async function shapeBlocks(api){let miss=0,last=0;
     await api.cheer(`${b.sum}個。正解！`);}
   api.done(miss);
 }
-async function shapeSame(api){const lv=api.lv,n=lv<=2?4:lv<=4?5:6;let miss=0;
+async function shapeSame(api){const lv=api.lv,n=lv<=2?4:lv<=4?5:lv<=5?6:7;let miss=0;
   for(let q=0;q<3;q++){let Tg,g=0;do{Tg=poly(n);}while(prots(Tg).includes(pkey(pflip(Tg)))&&g++<80);
     const col=pick(TOK_COL),bad=new Set(prots(Tg)),turn=c=>pnorm([prot(c),prot(prot(c)),prot(prot(prot(c)))][rnd(3)]);
     const right={cs:lv===1?Tg:turn(Tg)},opts=[right];let mir=lv>=3,tries=0;
@@ -1686,7 +1695,7 @@ function mirrorQ(n,g,horiz){const svg=s('svg',{viewBox:horiz?'-4 -4 108 228':'-4
   svg.append(horiz?s('line',{x1:-2,y1:110,x2:102,y2:110,class:'mline'}):s('line',{x1:110,y1:-2,x2:110,y2:102,class:'mline'}),
     s('rect',{x:horiz?0:120,y:horiz?120:0,width:100,height:100,fill:'#fff',stroke:'#23373B','stroke-width':1.2,'stroke-dasharray':'4 3'}),
     s('text',{x:horiz?50:170,y:horiz?170:50,dy:'.36em','text-anchor':'middle','font-size':44,style:'font-family:var(--f-kaku);fill:var(--c)'},'？'));return svg;}
-async function shapeMirror(api){const lv=api.lv,n=lv<=3?3:4,k=lv<=2?3:lv<=4?4:6;let miss=0;
+async function shapeMirror(api){const lv=api.lv,n=lv<=3?3:lv<=5?4:5,k=lv<=2?3:lv<=4?4:lv<=5?6:9;let miss=0;
   const flipV=g=>g.map((_,i)=>g[Math.floor(i/n)*n+(n-1-i%n)]),flipH=g=>g.map((_,i)=>g[(n-1-Math.floor(i/n))*n+i%n]);
   for(let q=0;q<3;q++){const horiz=lv>=3&&Math.random()<.5;let g,ops,guard=0;
     do{g=new Array(n*n).fill(0);shuffle(g.map((_,i)=>i)).slice(0,k).forEach((i,j)=>{g[i]=lv>=4&&j%2?'#E5484D':'#3B93CF';});
@@ -1710,7 +1719,7 @@ async function shapeOverlay(api){const lv=api.lv,n=lv<=3?3:4,ka=lv<=2?2:3,kb=lv<
     await api.cheer();}
   api.done(miss);
 }
-function shapeDots(api){const lv=api.lv,n=lv<=2?3:lv<=4?4:5,k=[3,4,5,6,8][lv-1],diag=lv>=3;
+function shapeDots(api){const lv=api.lv,n=lv<=2?3:lv<=4?4:5,k=[3,4,5,6,8,10,12].lv(lv),diag=lv>=3;
   const sk=(a,b)=>a<b?a+'-'+b:b+'-'+a,model=new Set();let cur=rnd(n*n),g=0;
   while(model.size<k&&g++<800){const r=Math.floor(cur/n),c=cur%n,d=pick(diag?[[0,1],[1,0],[0,-1],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]]:[[0,1],[1,0],[0,-1],[-1,0]]),nr=r+d[0],nc=c+d[1];
     if(nr<0||nc<0||nr>=n||nc>=n)continue;const nx=nr*n+nc;model.add(sk(cur,nx));cur=nx;}
@@ -1743,7 +1752,7 @@ function tokRow(toks,hole){const n=toks.length,svg=s('svg',{viewBox:`0 0 ${n*24}
   toks.forEach((t,i)=>{const cx=12+i*24;
     if(i===hole)svg.append(s('rect',{x:cx-10,y:4,width:20,height:20,rx:3,fill:'#fff','stroke-width':1.4,'stroke-dasharray':'3 2',style:'stroke:var(--c)'}),s('text',{x:cx,y:14,dy:'.36em','text-anchor':'middle','font-size':13,style:'font-family:var(--f-kaku);fill:var(--c)'},'？'));
     else svg.append(shp(t.k,t.c,cx,14,9));});return svg;}
-async function patSeries(api){const lv=api.lv,pats=[['AB'],['AAB','ABB'],['ABC'],['AABB','ABAC','ABCB'],['ABCD','AABC','ABBC']][lv-1];let miss=0;
+async function patSeries(api){const lv=api.lv,pats=[['AB'],['AAB','ABB'],['ABC'],['AABB','ABAC','ABCB'],['ABCD','AABC','ABBC'],['AABCD','ABCDC','ABBCD'],['AABBCD','ABCABD','ABACAD']].lv(lv);let miss=0;
   for(let q=0;q<3;q++){const pat=pick(pats),ks=shuffle([0,1,2,4,5,6]),cs=shuffle(TOK_COL),same=Math.random()<.35,sym={};
     [...new Set(pat)].forEach((ch,i)=>{sym[ch]={k:same?ks[0]:ks[i],c:cs[i]};});
     const len=Math.min(9,Math.max(6,pat.length*2+(lv>=4?2:1))),seq=[];for(let i=0;i<len;i++)seq.push(sym[pat[i%pat.length]]);
@@ -1761,7 +1770,7 @@ function boxRows(rows,e){const svg=s('svg',{viewBox:`0 0 200 ${rows.length*36}`}
     svg.append(s('path',{d:`M78 ${y}h5M117 ${y}h5`,class:'marr'}),s('rect',{x:84,y:y-13,width:32,height:26,rx:5,class:'mbox'}),s('text',{x:100,y,dy:'.36em','text-anchor':'middle','font-size':9,class:'mboxt'},'はこ'));
     if(r[1]==null)svg.append(s('text',{x:161,y,dy:'.36em','text-anchor':'middle','font-size':20,style:'font-family:var(--f-kaku);fill:var(--c)'},'？'));else put(r[1],124,74);});
   return svg;}
-async function patBox(api){const rule=pick([[1],[1,2],[2,-1],[-1,-2,3],[3,-2,'x2']][api.lv-1]),f=x=>rule==='x2'?x*2:x+rule,e=pick(['🍎','🍓','⭐','🍩','🐟']);let miss=0;
+async function patBox(api){const rule=pick([[1],[1,2],[2,-1],[-1,-2,3],[3,-2,'x2'],[4,-2,'x2'],[4,-2,3,'x2']].lv(api.lv)),f=x=>rule==='x2'?x*2:x+rule,e=pick(['🍎','🍓','⭐','🍩','🐟']);let miss=0;
   const lo=typeof rule==='number'&&rule<0?1-rule:1,hi=rule==='x2'?4:Math.min(6,8-(rule>0?rule:0));
   const xs=shuffle(Array.from({length:hi-lo+1},(_,i)=>lo+i));
   await api.prompt('まほうの はこの きまりを みつけよう','魔法の箱の決まりを見つけよう',300);
@@ -1778,7 +1787,7 @@ function gameCompare(api){const m=[cmpSeesaw,cmpWater,cmpLength,cmpOrder],f=m[(S
 function seesaw(l,r,tilt){const g=s('g');
   g.append(s('path',{d:'M50 31L42 47H58Z',fill:'#8C6E54'}),s('g',{transform:`rotate(${tilt*12} 50 31)`},s('rect',{x:8,y:28,width:84,height:5,rx:2.5,fill:'#23373B'}),emo(l,20,17,20),emo(r,80,17,20)));return g;}
 async function cmpSeesaw(api){const lv=api.lv,F=['🍎','🍊','🍋','🍑','🍐','🍇','🥝'];let miss=0;
-  for(let q=0;q<3;q++){const n=lv===1?2:lv<=3?3:4,it=shuffle(F).slice(0,n);let pairs=[];
+  for(let q=0;q<3;q++){const n=lv===1?2:lv<=3?3:lv<=5?4:5,it=shuffle(F).slice(0,n);let pairs=[];
     for(let i=0;i<n-1;i++)pairs.push([it[i],it[i+1]]);if(lv>=3)pairs=shuffle(pairs);
     const svg=s('svg',{viewBox:`0 0 100 ${pairs.length*52}`});
     pairs.forEach((p,i)=>{const g=Math.random()<.5?seesaw(p[1],p[0],1):seesaw(p[0],p[1],-1);g.setAttribute('transform',`translate(0 ${i*52})`);svg.append(g);});
@@ -1790,7 +1799,7 @@ async function cmpSeesaw(api){const lv=api.lv,F=['🍎','🍊','🍋','🍑','�
   api.done(miss);
 }
 async function cmpLength(api){const lv=api.lv,n=lv<=1?3:lv<=3?4:5;let miss=0;
-  for(let q=0;q<3;q++){const gap=lv<=2?14:lv<=4?8:5,base=20+rnd(15),lens=shuffle(Array.from({length:n},(_,i)=>base+i*gap)),short=lv>=2&&Math.random()<.5;
+  for(let q=0;q<3;q++){const gap=lv<=2?14:lv<=4?8:lv<=5?5:3,base=20+rnd(15),lens=shuffle(Array.from({length:n},(_,i)=>base+i*gap)),short=lv>=2&&Math.random()<.5;
     const want=short?Math.min(...lens):Math.max(...lens),svg=s('svg',{viewBox:`0 0 100 ${n*18+6}`,class:'game'});
     api.prompt(short?'いちばん みじかいのは どれ？':'いちばん ながいのは どれ？',short?'一番短いのはどれ？':'一番長いのはどれ？');
     miss+=await new Promise(res=>{let mm=0,lock=false;lens.forEach((L,i)=>{const x=lv>=2?rnd(Math.max(1,96-L)):3,y=12+i*18;
@@ -1980,7 +1989,7 @@ async function gameSeason(api){const lv=api.lv,modes=lv>=3?['s','life','m','grow
 }
 
 /* ================= すうじ：あわせて・のこり ================= */
-async function numArith(api,sub){const max=[5,5,8,10][api.lv-1];let miss=0;
+async function numArith(api,sub){const max=[5,5,8,10].lv(api.lv);let miss=0;
   for(let q=0;q<3;q++){let a,b;if(sub){a=2+rnd(max-1);b=1+rnd(a-1);}else{a=1+rnd(max-1);b=1+rnd(Math.max(1,Math.min(max-a,4)));}
     const e=sub?pick(['🍎','🍓','🍊','🍩','🍙']):pick(COUNT_EMO),ans=sub?a-b:a+b,svg=s('svg',{viewBox:'0 0 200 70'});
     const put=(n,x0,w,fade)=>{const sp=Math.min(22,w/n);for(let j=0;j<n;j++){const x=x0+w/2+(j-(n-1)/2)*sp;svg.append(emo(e,x,35,Math.min(20,sp*.95),fade&&j>=n-fade?{opacity:.28}:null));
@@ -2029,7 +2038,7 @@ async function gameShadow(api){const lv=api.lv;let miss=0;const cats=['animal','
 }
 
 /* ================= さがしもの ================= */
-async function gameSearch(api){const lv=api.lv,cfg=[[9,2],[14,3],[20,3],[28,4],[36,5]][lv-1],N=cfg[0],K=cfg[1];let miss=0;
+async function gameSearch(api){const lv=api.lv,cfg=[[9,2],[14,3],[20,3],[28,4],[36,5],[44,5],[52,6],[60,7]].lv(lv),N=cfg[0],K=cfg[1];let miss=0;
   const BG=['#E4F3D6','#DCEFFC','#FFF0CC','#FFE3EB','#E8E5F9'];
   for(let round=0;round<2;round++){const ck=pick(['animal','fruit','sea','vehicle','food','bug','veg']),pool=shuffle(VOC[ck].w.filter(w=>!['🦟','🐜','🕷️'].includes(w[0]))),tg=pool[0],others=pool.slice(1,lv<=2?4:9);
     const gap=N>24?11:N>14?13:16,pts=[];let g=0;
@@ -2068,7 +2077,7 @@ const DOTSHAPES=[
 function subdiv(pts,target){pts=pts.map(p=>p.slice());while(pts.length<target){let bi=0,bl=-1;
   for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length],l=Math.hypot(a[0]-b[0],a[1]-b[1]);if(l>bl){bl=l;bi=i;}}
   const a=pts[bi],b=pts[(bi+1)%pts.length];pts.splice(bi+1,0,[(a[0]+b[0])/2,(a[1]+b[1])/2]);}return pts;}
-async function gameConnect(api){const lv=api.lv,tgt=[5,8,10,14,20][lv-1];let miss=0;
+async function gameConnect(api){const lv=api.lv,tgt=[5,8,10,14,20,26,32,40].lv(lv);let miss=0;
   const pool=DOTSHAPES.filter(x=>x[3].length<=tgt);
   for(const sh of shuffle(pool).slice(0,2)){const pts=subdiv(sh[3],tgt),n=pts.length,cx=pts.reduce((a,p)=>a+p[0],0)/n,cy=pts.reduce((a,p)=>a+p[1],0)/n;
     const svg=s('svg',{viewBox:'0 0 100 100',class:'board game card'}),lines=s('g'),dots=s('g'),fill=s('polygon',{points:pts.map(p=>p.join(',')).join(' '),fill:sh[2],opacity:0,style:'transition:opacity .5s'});
@@ -2128,7 +2137,7 @@ function coin(v,cx,cy,r){const c=COIN[v],g=s('g');g.append(s('circle',{cx,cy,r,f
 function coinRow(list){const n=list.length,r=Math.min(13,90/n/2.3),svg=s('svg',{viewBox:'0 0 100 40'});
   const per=Math.ceil(n/(n>7?2:1)),rows=Math.ceil(n/per),rr=rows>1?Math.min(r,9):r;
   list.forEach((v,i)=>{const row=Math.floor(i/per),k=i%per,cnt=Math.min(per,n-row*per);svg.append(coin(v,50+(k-(cnt-1)/2)*rr*2.3,rows>1?11+row*19:20,rr));});return svg;}
-function moneyPlan(lv){lv=Math.min(lv,4);const sets=[[1],[10,1],[10,5,1],[100,50,10,1]][lv-1],max=[5,30,40,180][lv-1];
+function moneyPlan(lv){lv=Math.min(lv,7);const sets=[[1],[10,1],[10,5,1],[100,50,10,1],[100,50,10,1],[100,50,10,5,1],[500,100,50,10,5,1]].lv(lv),max=[5,30,40,180,180,400,900].lv(lv);
   const out=[];let left=Math.max(2,1+rnd(max)),total=left;
   for(const v of sets){let k=Math.floor(left/v);if(v===1&&k>5){k=5;}left-=k*v;for(let i=0;i<k;i++)out.push(v);}
   if(left){total-=left;}
@@ -2249,7 +2258,7 @@ async function posView(api){const lv=api.lv,n=lv>=4?4:3;let miss=0;const O=['�
 }
 
 /* ================= ことば：つくる・はんたい・なきごえ ================= */
-async function wordBuild(api){const lv=api.lv,max=[3,4,5,6][lv-1];let miss=0;
+async function wordBuild(api){const lv=api.lv,max=[3,4,5,6].lv(lv);let miss=0;
   const pool=W.filter(w=>{const L=w[1].length;return L>=2&&L<=max&&!/[ーっ]/.test(w[1])&&(lv>=3||!/[ゃゅょ]/.test(w[1]))&&!/[a-z]/.test(w[1]);});
   for(const w of shuffle(pool).slice(0,3)){const chars=[...w[1]],extra=lv>=2?shuffle(KLIST.filter(c=>!chars.includes(c))).slice(0,lv>=3?2:1):[];
     const slots=chars.map(()=>h('span',{class:'wslot'}));
@@ -2287,7 +2296,7 @@ async function wordSound(api){const lv=api.lv;let miss=0;
 }
 
 /* ================= すうじ：いくつと いくつ ================= */
-async function numSplit(api){const max=[5,6,8,10][api.lv-1];let miss=0;
+async function numSplit(api){const max=[5,6,8,10].lv(api.lv);let miss=0;
   for(let q=0;q<3;q++){const T0=3+rnd(max-2),a=1+rnd(T0-1),b=T0-a,e=pick(COUNT_EMO),svg=s('svg',{viewBox:'0 0 200 70'});
     const sp=Math.min(20,180/T0);for(let j=0;j<T0;j++){const x=100+(j-(T0-1)/2)*sp;if(j<a)svg.append(emo(e,x,32,Math.min(18,sp*.9)));}
     const bx=100+(a-(T0-1)/2)*sp-sp/2,bw=b*sp;svg.append(s('rect',{x:bx,y:14,width:bw,height:36,rx:5,fill:'#8C6E54'}),s('text',{x:bx+bw/2,y:32,dy:'.36em','text-anchor':'middle','font-size':18,fill:'#fff',style:'font-family:var(--f-kaku)'},'？'));
@@ -2300,7 +2309,7 @@ async function numSplit(api){const max=[5,6,8,10][api.lv-1];let miss=0;
 }
 
 /* ================= きおく：じゅんばん ================= */
-async function memSeq(api){const k=[2,3,3,4,5,6][api.lv-1];let miss=0;
+async function memSeq(api){const k=[2,3,3,4,5,6,7,8,9,10].lv(api.lv);let miss=0;
   for(let round=0;round<2;round++){const items=shuffle(W).slice(0,k);
     const face=h('div',{class:'fc'});stage.replaceChildren(h('div',{class:'fcwrap'},face));foot.replaceChildren();
     await api.prompt('でてくる じゅんばんを おぼえてね','出てくる順番を覚えてね',500);
@@ -2460,7 +2469,7 @@ function playNote(i,keys){const a=ac();if(a){if(!xyKeys.bus){xyKeys.bus=a.create
 const SIMPLE=SONGS.filter(sg=>sg.m.every(n=>XY.some(k=>k[0]===n[0])));
 function gameGakki(api){const m=api.lv>=2?(S.rot.gakki||0)%3:(S.rot.gakki||0)%2;S.rot.gakki=(S.rot.gakki||0)+1;save();return [gakkiSong,gakkiFree,gakkiEcho][m](api);}
 async function gakkiSong(api){const sg=SIMPLE[(S.rot.gsong||0)%SIMPLE.length];S.rot.gsong=(S.rot.gsong||0)+1;save();
-  const len=Math.min(sg.m.length,[14,22,99,99,99][api.lv-1]),notes=sg.m.slice(0,len).map(n=>XY.findIndex(k=>k[0]===n[0]));
+  const len=Math.min(sg.m.length,[14,22,99,99,99].lv(api.lv)),notes=sg.m.slice(0,len).map(n=>XY.findIndex(k=>k[0]===n[0]));
   let k=0,miss=0,res;const fin=new Promise(r=>{res=r;});
   const X=xyKeys((i,b)=>{if(k>=notes.length)return;if(i===notes[k]){k++;mark();if(k===notes.length)res();}else miss++;});
   const mark=()=>X.keys.forEach((b,i)=>{b.classList.toggle('next',k<notes.length&&i===notes[k]);if(TEST)b.toggleAttribute('data-r',k<notes.length&&i===notes[k]);});
@@ -2476,7 +2485,7 @@ function gakkiFree(api){let n=0;
   api.prompt('すきに たたいて あそぼう','好きにたたいて、音を出してみよう');
   if(TEST)window.__solve=()=>{window.__solve=null;ok.disabled=false;ok.click();};
 }
-async function gakkiEcho(api){const len=[2,2,3,4,5][api.lv-1];let miss=0;
+async function gakkiEcho(api){const len=[2,2,3,4,5,6,7,8].lv(api.lv);let miss=0;
   const X=xyKeys((i)=>{if(cb)cb(i);});let cb=null;
   stage.replaceChildren(h('div',{class:'gk'},X.el));foot.replaceChildren();
   for(let r=0;r<3;r++){const seq=[];for(let i=0;i<len;i++){let x;do{x=rnd(api.lv<=2?5:8);}while(seq.length&&x===seq[seq.length-1]);seq.push(x);}
@@ -2507,7 +2516,7 @@ const ENN=['one','two','three','four','five','six','seven','eight','nine','ten']
 async function gameEnglish(api){const lv=api.lv,mode=lv>=4?(S.rot.en||0)%3:lv>=3?(S.rot.en||0)%2:0;S.rot.en=(S.rot.en||0)+1;save();let miss=0;
   const face=h('div',{class:'fc'});const showCard=(node,word)=>{face.replaceChildren(node,h('div',{class:'fc-n en'},word));};
   stage.replaceChildren(h('div',{class:'fcwrap'},face));foot.replaceChildren();
-  if(mode===0){const pool=EN.slice(0,[22,38,58,58][lv-1]),start=(S.rot.enw||0)%pool.length,teach=[];for(let i=0;i<5;i++)teach.push(pool[(start+i)%pool.length]);S.rot.enw=start+5;save();
+  if(mode===0){const pool=EN.slice(0,[22,38,58,58].lv(lv)),start=(S.rot.enw||0)%pool.length,teach=[];for(let i=0;i<5;i++)teach.push(pool[(start+i)%pool.length]);S.rot.enw=start+5;save();
     await api.prompt('えいごで いって みよう','英語で言ってみよう。よく聞いてね',400);
     for(const w of teach){showCard(h('div',{class:'fc-e emo'},w[0]),w[1]);await sayEn(w[1]);await api.wait(500);await sayEn(w[1]);await api.wait(700);}
     for(const w of shuffle(teach).slice(0,3)){const ops=shuffle([w].concat(shuffle(pool.filter(x=>x!==w)).slice(0,lv>=2?3:2)));
@@ -2644,7 +2653,7 @@ const ROADS=[
  ['なみなみ','M8 50Q19 24 30 50T52 50T74 50T96 50','🐟','🫧'],['やま','M10 78Q30 8 50 78Q70 8 90 78','🐰','🥕'],
  ['まる','M50 14A36 36 0 1 1 49.4 14','🐞','🍀'],['ぐるぐる','M50 50m0 -5a5 5 0 1 1 -1 0a11 11 0 1 0 2 0a17 17 0 1 1 -2 0a23 23 0 1 0 2 0a29 29 0 1 1 -2 0','🐌','🍓'],
  ['くねくね','M12 20H80Q90 20 90 32Q90 44 80 44H20Q10 44 10 56Q10 68 20 68H88','🚂','🏠']];
-async function gameUnpitsu(api){const lv=api.lv,pools=[[0,1,2],[3,4,0,1],[5,6,3,4],[7,8,5,6],[9,8,7,6,5]][lv-1],W0=[17,15,13,11,9][lv-1];let miss=0;
+async function gameUnpitsu(api){const lv=api.lv,pools=[[0,1,2],[3,4,0,1],[5,6,3,4],[7,8,5,6],[9,8,7,6,5]].lv(lv),W0=[17,15,13,11,9].lv(lv);let miss=0;
   for(const ri of shuffle(pools).slice(0,2)){const R=ROADS[ri];
     const svg=s('svg',{viewBox:'0 0 100 100',class:'board game card'}),road=s('path',{d:R[1],fill:'none',stroke:'#E3E7DD','stroke-width':W0,'stroke-linecap':'round','stroke-linejoin':'round'});
     const mid=s('path',{d:R[1],fill:'none',stroke:'#fff','stroke-width':1.2,'stroke-dasharray':'3 3'}),done=s('path',{d:R[1],fill:'none','stroke-width':W0*.55,'stroke-linecap':'round','stroke-linejoin':'round',style:'stroke:var(--c);opacity:.55'});
@@ -2670,7 +2679,7 @@ async function gameUnpitsu(api){const lv=api.lv,pools=[[0,1,2],[3,4,0,1],[5,6,3,
 
 /* ---------- ずけい：たりない ピース ---------- */
 async function shapeMissing(api){const lv=api.lv;let miss=0;
-  for(let q=0;q<3;q++){let base,piece,g=0;const pk=lv<=2?2:lv<=4?3:4,bn=lv<=2?7:lv<=4?9:11;
+  for(let q=0;q<3;q++){let base,piece,g=0;const pk=lv<=2?2:lv<=4?3:lv<=5?4:5,bn=lv<=2?7:lv<=4?9:lv<=5?11:13;
     do{base=poly(bn);const set=new Set(base.map(c=>c.join(','))),st=pick(base),pc=[st];
       while(pc.length<pk&&g++<400){const b=pick(pc),d=pick([[0,1],[1,0],[0,-1],[-1,0]]),c=[b[0]+d[0],b[1]+d[1]];if(set.has(c.join(','))&&!pc.some(x=>x[0]===c[0]&&x[1]===c[1]))pc.push(c);}
       piece=pc;}while(piece.length<pk&&g++<600);
@@ -2724,7 +2733,7 @@ async function numMore(api){const lv=api.lv;let miss=0;
 }
 
 /* ---------- きおく：すうじ（すうしょう）・いろと かたち ---------- */
-async function memDigits(api){const len=[2,3,3,4,4,5][api.lv-1];let miss=0;
+async function memDigits(api){const len=[2,3,3,4,4,5,6,7,8,9].lv(api.lv);let miss=0;
   const slots=h('div',{class:'wslots'}),pad=h('div',{class:'kpad'});const keys=[];
   for(let d=1;d<=9;d++){const b=h('button',{type:'button',class:'choice num kp'},d);keys.push(b);pad.append(b);}
   stage.replaceChildren(h('div',{class:'reveal'},h('div',{class:'pic emo'},'👂'),slots));foot.replaceChildren(pad);
@@ -2741,7 +2750,7 @@ async function memDigits(api){const len=[2,3,3,4,4,5][api.lv-1];let miss=0;
     await api.cheer();}
   api.done(miss);
 }
-async function memColor(api){const k=[2,3,3,4,4,5][api.lv-1];let miss=0;
+async function memColor(api){const k=[2,3,3,4,4,5,6,6,7,8].lv(api.lv);let miss=0;
   for(let r=0;r<2;r++){const shapes=shuffle([0,1,2,4,5,6]).slice(0,k),cols=shuffle(TOK_COL).slice(0,k);
     const svg=s('svg',{viewBox:`0 0 ${k*30} 34`});shapes.forEach((sh,i)=>svg.append(shp(sh,cols[i],15+i*30,17,12)));
     stage.replaceChildren(h('div',{class:'qa'},h('div',{class:'qa-q card'},svg)));foot.replaceChildren();
@@ -2777,7 +2786,104 @@ async function seasonHome(api){let miss=0;
   api.done(miss);
 }
 
-const IMPL={origami:gameOrigami,nazo:gameNazo,unpitsu:gameUnpitsu,english:gameEnglish,kokoro:gameKokoro,gakki:gameGakki,search:gameSearch,shadow:gameShadow,connect:gameConnect,nurie:gameNurie,money:gameMoney,position:gamePosition,zukan:gameZukan,ehon:gameEhon,maze:gameMaze,diff:gameDiff,puzzle:gamePuzzle,kana:gameKana,num:gameNum,clock:gameClock,word:gameWord,flash:gameFlash,dots:gameDots,memory:gameMemory,recite:gameRecite,
+/* ===== v5: けいさん・おおきいかず・カタカナ・かんじ・すいり／段を大幅に追加 ===== */
+Object.defineProperty(Array.prototype,'lv',{value:function(l){return this[Math.max(1,Math.min(l|0,this.length))-1];}});
+const qT=(t,big)=>h('p',{class:big===2?'qmid':big?'qbig':'stxt qtext'},t),oT=o=>h('span',{class:'otxt'},String(o)),oW=o=>h('span',{class:'otxt w'},String(o)),R2=(a,b)=>a+rnd(b-a+1),qE=e=>h('span',{class:'emo',style:'font-size:clamp(64px,22vw,120px);line-height:1.1'},e);
+function nearNums(ans,lo,hi,n,d){d=d||1;const set=[ans];let g=0;while(set.length<n&&g++<300){const c=ans+d*pick([-3,-2,-1,1,2,3]);if(c>=lo&&c<=hi&&!set.includes(c))set.push(c);}for(let c=lo;set.length<n;c+=d)if(!set.includes(c))set.push(c);return shuffle(set);}
+const uniq4=(ans,cs)=>{const s=[ans];for(const c of cs)if(s.length<4&&c>=0&&!s.includes(c))s.push(c);for(let k=1;s.length<4;k++)if(!s.includes(ans+k))s.push(ans+k);return shuffle(s);};
+const sayMath=t=>/□/.test(t)?t.replace(/\+/g,'たす').replace(/−/g,'ひく').replace(/□/g,'しかく').replace(/=/g,'は')+'。しかくに入る数は？':t.replace(/\+/g,'たす').replace(/−/g,'ひく').replace(/×/g,'かける').replace(/= \?/,'は、いくつ？');
+function keisanQ(lv){let a,b,c,t,ans,hi=10,aid=null,d=1;const P=()=>{ans=a+b;t=`${a} + ${b} = ?`;},M=()=>{ans=a-b;t=`${a} − ${b} = ?`;};
+  if(lv===1){a=R2(1,4);b=R2(1,5-a);P();hi=6;aid=[a,b];}
+  else if(lv===2){a=R2(2,5);b=R2(1,a-1);M();hi=5;aid=[a,0];}
+  else if(lv===3){a=R2(1,8);b=R2(1,10-a);if(a+b<6)a+=3;P();hi=11;aid=[a,b];}
+  else if(lv===4){a=R2(5,10);b=R2(1,a-1);M();aid=[a,0];}
+  else if(lv===5){c=R2(4,10);a=R2(1,c-1);ans=c-a;t=`${a} + □ = ${c}`;}
+  else if(lv===6){a=R2(10,15);b=R2(1,19-a);P();hi=20;}
+  else if(lv===7){a=R2(2,9);b=R2(11-a,9);P();hi=19;}
+  else if(lv===8){a=R2(11,18);b=R2(a-9,9);M();}
+  else if(lv===9){a=R2(2,9);b=R2(1,9);c=R2(1,Math.min(9,a+b-1));ans=a+b-c;t=`${a} + ${b} − ${c} = ?`;hi=18;}
+  else if(lv===10){d=10;hi=100;if(rnd(2)){a=10*R2(1,8);b=10*R2(1,9-a/10);P();}else{a=10*R2(2,9);b=10*R2(1,a/10-1);M();}}
+  else if(lv===11){a=R2(11,89);b=R2(1,9);P();hi=99;}
+  else if(lv===12){a=R2(21,99);b=R2(1,9);M();hi=99;}
+  else if(lv===13){a=pick([2,5,10]);b=R2(1,9);ans=a*b;t=`${a} × ${b} = ?`;hi=100;}
+  else{a=R2(2,9);b=R2(2,9);ans=a*b;t=`${a} × ${b} = ?`;hi=81;}
+  return{t,ans,hi,aid,d};}
+async function gameKeisan(api){const lv=api.lv;let miss=0,last='';
+  for(let q=0;q<4;q++){let Q,g=0;do{Q=keisanQ(lv);}while(Q.t===last&&g++<20);last=Q.t;const e=pick(['🍎','🍓','🍊','🍩','⭐']);
+    const aid=Q.aid?h('p',{class:'stxt emo',style:'text-align:center;margin:6px 0 0'},e.repeat(Q.aid[0])+(Q.aid[1]?'　＋　'+e.repeat(Q.aid[1]):'')):null;
+    api.prompt(/□/.test(Q.t)?'□に はいる かずは？':'こたえは どれ？',sayMath(Q.t));
+    miss+=await cards(api,h('div',{style:'display:flex;flex-direction:column;align-items:center;gap:6px'},qT(Q.t,1),aid),nearNums(Q.ans,0,Q.hi,4,Q.d),Q.ans,oT,2);await api.cheer(`${Q.ans}。正解！`);}
+  api.done(miss);}
+function ookiiQ(lv){let t,ans,ops,big=0,p=null;const some=(n,lo,hi)=>{const s=new Set();while(s.size<n)s.add(R2(lo,hi));return [...s];};
+  const nextQ=hi=>{const n=R2(1,hi-1),prev=lv>=2&&n>1&&rnd(2);ans=prev?n-1:n+1;t=`${n} の ${prev?'ひとつ まえ':'つぎ'}の かずは？`;ops=nearNums(ans,0,hi+2,4);};
+  const maxQ=(n,lo,hi,close)=>{let a;if(close){const b=R2(lo,hi-12);a=some(n,b,b+12);}else a=some(n,lo,hi);const small=lv>=5&&rnd(2);ans=small?Math.min(...a):Math.max(...a);t=`いちばん ${small?'ちいさい':'おおきい'} かずは どれ？`;ops=a;};
+  if(lv===1)nextQ(10);else if(lv===2)nextQ(20);else if(lv===3)maxQ(3,1,20);else if(lv===4)nextQ(50);else if(lv===5)maxQ(4,1,50);
+  else if(lv===6){const a=R2(1,9),b=R2(0,9);ans=a*10+b;t=`10が ${a}こ、1が ${b}こで いくつ？`;ops=uniq4(ans,shuffle([b*10+a,ans+10,ans-10,ans+1,a+b]));}
+  else if(lv===7)maxQ(4,10,100,1);
+  else if(lv===8){const d=pick([2,5,10]),s0=d*R2(1,5);t=[0,1,2,3].map(i=>s0+d*i).join('、')+'、□';ans=s0+d*4;ops=nearNums(ans,0,200,4,d===10?10:1);big=2;p='□に はいる かずは？';}
+  else if(lv===9)maxQ(4,100,999,rnd(2));
+  else if(rnd(2)){const n=R2(98,400);ans=n+2;t=`${n}、${n+1}、□、${n+3}`;ops=nearNums(ans,0,999,4);big=2;p='□に はいる かずは？';}
+  else{const a=R2(1,9),b=R2(0,9),c=R2(0,9);ans=a*100+b*10+c;t=`100が ${a}こ、10が ${b}こ、1が ${c}こで いくつ？`;ops=uniq4(ans,shuffle([a*100+c*10+b,b*100+a*10+c,ans+10,ans+100,a+b+c]));}
+  return{t,ans,ops,big,p};}
+async function gameOokii(api){let miss=0,last='';
+  for(let q=0;q<4;q++){let Q,g=0;do{Q=ookiiQ(api.lv);}while(Q.t===last&&g++<20);last=Q.t;
+    api.prompt(Q.p||Q.t,Q.p?'しかくに入る数はどれ？':Q.t.replace(/の かず/,'の数').replace(/かずは/,'数は'));
+    miss+=await cards(api,Q.p?qT(Q.t,2):null,Q.ops,Q.ans,oT,2);await api.cheer(`${Q.ans}。正解！`);}
+  api.done(miss);}
+const SU_A=[['🐰','うさぎ'],['🐻','くま'],['🐱','ねこ'],['🐶','いぬ'],['🐘','ぞう'],['🐵','さる'],['🐼','パンダ'],['🦊','きつね']],SU_K=[['はやい','おそい'],['おおきい','ちいさい'],['おもい','かるい'],['せが たかい','せが ひくい']];
+async function gameSuiri(api){const lv=api.lv;let miss=0;
+  for(let q=0;q<3;q++){
+    if(lv<=4){const n=[3,3,4,5][lv-1],an=shuffle(SU_A).slice(0,n),k=pick(SU_K);let st=[];for(let i=0;i<n-1;i++)st.push(`${an[i][1]}は ${an[i+1][1]}より ${k[0]}。`);if(lv>=2)st=shuffle(st);
+      const mode=lv===1?0:lv<=3?rnd(2):rnd(3),r=mode===0?an[0]:mode===1?an[n-1]:an[1],qs=mode===0?`いちばん ${k[0]}のは だれ？`:mode===1?`いちばん ${k[1]}のは だれ？`:`2ばんめに ${k[0]}のは だれ？`;
+      api.prompt(qs,st.join('')+qs);
+      miss+=await cards(api,h('p',{class:'stxt qtext'},st.map(x=>h('span',{style:'display:block'},x))),shuffle(an),r,o=>pic(o,true),n===4?2:3);await api.cheer(`${r[1]}。正解！`);}
+    else{const mk=(a0,f,n)=>{const s=[a0];for(let i=1;i<n;i++)s.push(f(s[i-1],i));return s;};let seq;
+      if(lv===5){const d=pick([1,2]);seq=mk(R2(1,6),x=>x+d,5);}
+      else if(lv===6){const d=pick([-1,-2,3,5,10]);seq=mk(d<0?R2(12,20):d>=5?d*R2(1,4):R2(1,9),x=>x+d,5);}
+      else if(lv===7){const d=pick([2,3,4,5]);seq=mk(R2(1,9),x=>x+d,6);}
+      else if(lv===8)seq=rnd(2)?mk(pick([1,2,3]),x=>x*2,5):mk(R2(1,5),(x,i)=>x+i,6);
+      else if(lv===9){const a=pick([1,2]),b=pick([3,4]);seq=mk(R2(1,5),(x,i)=>x+(i%2?a:b),7);}
+      else if(rnd(2)){seq=[1,pick([1,2,3])];while(seq.length<7)seq.push(seq[seq.length-1]+seq[seq.length-2]);}
+      else{const p0=R2(1,5),q0=R2(12,20);seq=[0,1,2,3,4,5,6].map(i=>i%2?q0-(i>>1)*2:p0+(i>>1)*3);}
+      const hole=lv>=7?2+rnd(seq.length-2):seq.length-1,ans=seq[hole];
+      api.prompt('□に はいる かずは？','しかくに入る数はどれ？');
+      miss+=await cards(api,qT(seq.map((x,i)=>i===hole?'□':x).join('、'),2),nearNums(ans,0,ans+12,4),ans,oT,2);await api.cheer(`${ans}。正解！`);}}
+  api.done(miss);}
+const HK='あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん',KK='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+const KW=[['🍞','パン'],['🍌','バナナ'],['🍅','トマト'],['🍰','ケーキ'],['🚌','バス'],['🍈','メロン'],['🎹','ピアノ'],['🦁','ライオン'],['🐨','コアラ'],['🐧','ペンギン'],['🍋','レモン'],['🥛','ミルク'],['🚀','ロケット'],['🎾','テニス'],['🍦','アイス'],['🧃','ジュース'],['🍫','チョコレート'],['🚕','タクシー'],['🎸','ギター'],['📷','カメラ'],['🍕','ピザ'],['🍔','ハンバーガー'],['🦒','キリン'],['🐼','パンダ'],['🍊','オレンジ'],['🥝','キウイ'],['🚁','ヘリコプター'],['⚽','サッカー'],['👕','シャツ'],['🍜','ラーメン'],['🍛','カレー'],['🥗','サラダ'],['🍮','プリン'],['🐬','イルカ'],['🦓','シマウマ'],['🦍','ゴリラ'],['🦛','カバ'],['🎮','ゲーム'],['📺','テレビ'],['🔔','ベル'],['🍪','クッキー'],['🍩','ドーナツ'],['🚚','トラック'],['🛝','ブランコ'],['🎈','ボール'],['🥄','スプーン'],['🍴','フォーク'],['🧤','タオル']].filter(w=>!['🛝','🎈','🧤'].includes(w[0]));
+const k2h=w=>[...w].map(c=>c==='ー'?c:String.fromCharCode(c.charCodeAt(0)-96)).join('');
+async function gameKatakana(api){const lv=api.lv;let miss=0;
+  if(lv<=4){const N=[10,20,46,46][lv-1],rev=lv===4,from=rev?HK:KK,to=rev?KK:HK,n=lv===1?3:4;
+    for(const i of shuffle([...Array(N).keys()]).slice(0,4)){const ops=[i];while(ops.length<n){const j=rnd(lv<=2?N:46);if(!ops.includes(j))ops.push(j);}
+      api.prompt(rev?'おなじ よみの カタカナは どれ？':'おなじ よみの ひらがなは どれ？',rev?`${HK[i]}。同じ読みのカタカナはどれ？`:'同じ読みのひらがなはどれ？');
+      miss+=await cards(api,qT(from[i],1),shuffle(ops).map(j=>to[j]),to[i],oT,n===3?3:2);await api.cheer(HK[i]);}}
+  else{const pool=lv===5?KW.filter(w=>w[1].length<=3):KW,n=lv===5?3:4;
+    for(const w of shuffle(pool).slice(0,3)){const ops=shuffle([w].concat(shuffle(pool.filter(x=>x!==w)).slice(0,n-1)));
+      if(lv<=6){api.prompt('この えの なまえは どれ？','この絵の名前はどれ？');miss+=await cards(api,qE(w[0]),ops,w,o=>oW(o[1]),n===3?3:2);}
+      else if(lv===7){api.prompt('なんて かいて ある？','何て書いてある？');miss+=await cards(api,qT(w[1],2),ops,w,o=>pic(o,false),2);}
+      else{api.prompt('ひらがなで かくと どれ？','ひらがなで書くとどれ？');miss+=await cards(api,qT(w[1],2),ops,w,o=>oW(k2h(o[1])),2);}
+      await api.cheer(w[1]);}}
+  api.done(miss);}
+const KJ_N=['一','二','三','四','五','六','七','八','九','十'],
+  KJ_P=[['山','やま','⛰️'],['川','かわ','🏞️'],['木','き','🌳'],['日','ひ','☀️'],['月','つき','🌙'],['火','ひ','🔥'],['水','みず','💧'],['花','はな','🌸'],['雨','あめ','☔'],['森','もり','🌲'],['目','め','👁️'],['耳','みみ','👂'],['口','くち','👄'],['手','て','✋'],['足','あし','🦶'],['犬','いぬ','🐶'],['虫','むし','🐛'],['貝','かい','🐚'],['魚','さかな','🐟'],['鳥','とり','🐦'],['車','くるま','🚗'],['本','ほん','📕'],['星','ほし','⭐'],['雪','ゆき','⛄'],['馬','うま','🐴'],['牛','うし','🐮']],
+  KJ_R=[['大','おおきい'],['小','ちいさい'],['上','うえ'],['下','した'],['左','ひだり'],['右','みぎ'],['中','なか'],['人','ひと'],['男','おとこ'],['女','おんな'],['白','しろ'],['赤','あか'],['青','あお'],['金','おかね'],['土','つち'],['空','そら'],['音','おと'],['力','ちから']];
+async function gameKanji(api){const lv=api.lv;let miss=0;const all=KJ_P.map(x=>[x[0],x[1]]).concat(KJ_R);
+  for(let q=0;q<4;q++){
+    if(lv<=2){const N=lv===1?5:10,i=rnd(N),rev=lv===2&&rnd(2),n=lv===1?3:4;
+      api.prompt(rev?'おなじ かずの かんじは どれ？':'この かんじは いくつ？',rev?`${i+1}。同じ数の漢字はどれ？`:'この漢字はいくつ？');
+      miss+=await cards(api,qT(rev?String(i+1):KJ_N[i],1),nearNums(i+1,1,N,n),i+1,o=>oT(rev?KJ_N[o-1]:o),n===3?3:2);await api.cheer(`${i+1}。正解！`);}
+    else if(lv<=5){const pool=lv===3?KJ_P.slice(0,10):KJ_P,w=pick(pool),n=lv===3?3:4,ops=shuffle([w].concat(shuffle(pool.filter(x=>x!==w)).slice(0,n-1)));
+      if(lv<=4){api.prompt('この かんじは どれの こと？','この漢字はどれのこと？');miss+=await cards(api,qT(w[0],1),ops,w,o=>h('span',{class:'big emo'},o[2]),n===3?3:2);}
+      else{api.prompt('この えの かんじは どれ？',`${w[1]}。この絵の漢字はどれ？`);miss+=await cards(api,qE(w[2]),ops,w,o=>oT(o[0]),2);}
+      await api.cheer(`${w[1]}。正解！`);}
+    else if(lv<=7){const w=pick(all),ops=[w],rev=lv===7;for(const x of shuffle(all))if(ops.length<4&&!ops.some(y=>y[1]===x[1]||y[0]===x[0]))ops.push(x);
+      api.prompt(rev?'この ことばの かんじは どれ？':'なんて よむ？',rev?`${w[1]}。この言葉の漢字はどれ？`:'何て読む？');
+      miss+=await cards(api,qT(rev?w[1]:w[0],rev?2:1),shuffle(ops),w,o=>rev?oT(o[0]):oW(o[1]),2);await api.cheer(`${w[1]}。正解！`);}
+    else{const n=rnd(6)?R2(11,99):100,t=Math.floor(n/10),u=n%10,kj=n===100?'百':(t>1?KJ_N[t-1]:'')+'十'+(u?KJ_N[u-1]:''),ops=[n];for(const c of shuffle([u*10+t,n+10,n-10,n+1,n-1,t+u]))if(ops.length<4&&c>0&&c<=109&&!ops.includes(c))ops.push(c);
+      api.prompt('この かんじは いくつ？','この漢字はいくつ？');miss+=await cards(api,qT(kj,1),shuffle(ops),n,oT,2);await api.cheer(`${n}。正解！`);}}
+  api.done(miss);}
+
+const IMPL={keisan:gameKeisan,ookii:gameOokii,katakana:gameKatakana,kanji:gameKanji,suiri:gameSuiri,origami:gameOrigami,nazo:gameNazo,unpitsu:gameUnpitsu,english:gameEnglish,kokoro:gameKokoro,gakki:gameGakki,search:gameSearch,shadow:gameShadow,connect:gameConnect,nurie:gameNurie,money:gameMoney,position:gamePosition,zukan:gameZukan,ehon:gameEhon,maze:gameMaze,diff:gameDiff,puzzle:gamePuzzle,kana:gameKana,num:gameNum,clock:gameClock,word:gameWord,flash:gameFlash,dots:gameDots,memory:gameMemory,recite:gameRecite,
   shape:gameShape,pattern:gamePattern,compare:gameCompare,group:gameGroup,story:gameStory,map:gameMap,flag:gameFlag,season:gameSeason};
 
 /* ---------- おとなメニュー ---------- */
