@@ -479,6 +479,63 @@ svg.jmap{width:100%;height:100%;overflow:hidden;background:#DDEEF7;border-radius
 .escene.turn{animation:pop .45s ease-out}
 .etext{margin:0;font-family:var(--f-kaku);font-size:clamp(16px,5cqw,30px);line-height:1.7;background:var(--card);border-radius:12px;padding:10px 14px;box-shadow:0 3px 0 var(--line);text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere}
 .epage{text-align:center;font-size:12px;color:var(--ink-soft);font-weight:700}
+
+/* ===== v8 みため ===== */
+:root{--sky:#DDEFF3;--hill:#BFE2B2;--sun:#F6C83B;--go:#E5662B;--go-d:#B94C1B}
+#home{background:linear-gradient(var(--sky) 0,var(--paper) 340px)}
+.grow{align-items:stretch;padding:12px 14px 12px 10px;border-radius:18px;box-shadow:0 4px 0 #C9DCC0;
+  background:radial-gradient(64% 58px at 16% 100%,var(--hill) 0 98%,transparent 100%),linear-gradient(180deg,#EAF6F7 0,#F6FBF1 70%)}
+.grow-l{width:clamp(84px,24vw,128px);flex:none;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:6px}
+#plant{width:92%}
+#tane{width:100%;display:block;filter:drop-shadow(0 3px 0 rgba(35,55,59,.12))}
+#tane svg,.tane svg{display:block;width:100%;height:auto;overflow:visible}
+.tn-sp{transform-origin:50px 27px;animation:sway 3.6s ease-in-out infinite}
+.tn-eye{transform-box:fill-box;transform-origin:center;animation:blinkeye 5.2s infinite}
+@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes blinkeye{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes hop{0%{transform:translateY(0) scale(1,1)}22%{transform:translateY(4%) scale(1.07,.9)}55%{transform:translateY(-20%) scale(.95,1.07)}80%{transform:translateY(0) scale(1.05,.94)}100%{transform:translateY(0) scale(1,1)}}
+.hop{animation:hop .62s ease-out}
+#growMsg{position:relative;background:#fff;border-radius:16px;padding:9px 12px;box-shadow:0 3px 0 #D3E3D6}
+#growMsg::before{content:"";position:absolute;left:-9px;top:16px;border:9px solid transparent;border-right-color:#fff;border-left:0}
+.dots i{width:17px;height:17px;border-color:#9DBCA4;background:#fff}
+.dots i.on{background:var(--c-maze);border-color:var(--c-maze);box-shadow:inset 0 0 0 3px #fff}
+.week i{background:#fff}
+.auto{min-height:52px;border-radius:16px;background:var(--go);box-shadow:0 5px 0 var(--go-d);padding:0 22px}
+.auto:active{transform:translateY(4px);box-shadow:0 1px 0 var(--go-d)}
+.auto.sub{background:#fff;color:var(--ink);box-shadow:0 5px 0 #C9D6D2,inset 0 0 0 2.5px var(--ink)}
+.auto.sub:active{box-shadow:0 1px 0 #C9D6D2,inset 0 0 0 2.5px var(--ink)}
+.sec h2{color:var(--ink);font-size:clamp(16px,4.6vw,21px);gap:8px;margin-top:8px}
+.sec h2::after{height:3px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
+.sec-ic{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:6px;background:var(--c);font-size:.86em;transform:rotate(-5deg);box-shadow:0 2px 0 rgba(35,55,59,.14)}
+.tile .paper{border-radius:10px;background:var(--c);background:linear-gradient(150deg,color-mix(in srgb,var(--c) 80%,#fff) 0,var(--c) 62%);box-shadow:0 5px 0 color-mix(in srgb,var(--c) 70%,#23373B)}
+.tile .paper::before{content:"";position:absolute;width:62%;aspect-ratio:1/1;border-radius:50%;background:rgba(255,255,255,.3)}
+.tile .paper::after{border-bottom-left-radius:10px;border-top-right-radius:10px}
+.tile .paper .pic{position:relative;font-size:clamp(34px,11.5vw,58px);line-height:1;filter:drop-shadow(0 2px 0 rgba(35,55,59,.18))}
+.tile .paper .glyph{position:relative;text-shadow:0 2px 0 rgba(35,55,59,.2)}
+.tile:active .paper{transform:translateY(4px) scale(.97);box-shadow:0 1px 0 color-mix(in srgb,var(--c) 70%,#23373B)}
+.lvchip{position:absolute;left:5px;bottom:5px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#fff;color:var(--ink);font-size:12px;font-weight:900;font-style:normal;display:grid;place-items:center;line-height:1;box-shadow:0 1px 0 rgba(35,55,59,.2)}
+.lvchip.top{background:var(--sun)}
+.newchip{position:absolute;left:-4px;top:-6px;padding:3px 7px 4px;border-radius:8px;background:var(--good);color:#fff;font-size:11px;font-weight:900;font-style:normal;line-height:1;transform:rotate(-8deg);box-shadow:0 2px 0 rgba(35,55,59,.2);z-index:1}
+#play{background:var(--paper);background:linear-gradient(color-mix(in srgb,var(--c) 13%,var(--paper)) 0,var(--paper) 46%)}
+.bar{border-bottom:0;padding-bottom:2px}
+#prompt{background:#fff;border-radius:18px;padding:9px 10px;box-shadow:0 4px 0 var(--c);min-height:46px;display:grid;place-items:center}
+.round{box-shadow:0 3px 0 var(--line)}
+.choice{border-radius:14px}
+.choice:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c)}
+.choice.right{animation:yay .42s ease-out}
+@keyframes yay{0%{transform:scale(1)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
+.btn{border-radius:16px}
+.btn.solid{background:var(--go);box-shadow:0 5px 0 var(--go-d)}
+.btn.solid:active{transform:translateY(4px);box-shadow:0 1px 0 var(--go-d)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+#fx i{position:absolute;left:0;top:0;display:block;will-change:transform,opacity}
+#taneCheer{position:fixed;right:8px;bottom:-4px;width:clamp(64px,19vw,104px);pointer-events:none;z-index:40;transform:translateY(120%)}
+#taneCheer.up{animation:peek 1.15s ease-out}
+@keyframes peek{0%{transform:translateY(120%)}18%{transform:translateY(-6%)}30%{transform:translateY(6%)}42%{transform:translateY(-10%)}56%{transform:translateY(4%)}78%{transform:translateY(4%)}100%{transform:translateY(120%)}}
+.done-art{position:relative;display:flex;justify-content:center;width:100%}
+#doneTane{position:absolute;width:min(24vw,17vh,108px);right:max(2%,calc(50% - 190px));bottom:-6px}
+#doneUp{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:var(--sun);color:var(--ink);font-size:clamp(15px,4.2vw,19px);font-weight:900;box-shadow:0 3px 0 #D2A51F;animation:pop .4s .5s ease-out both}
+.overlay#done{background:rgba(244,246,238,.97);background:radial-gradient(120% 70% at 50% 0,rgba(221,239,243,.98),rgba(244,246,238,.98) 70%)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -494,7 +551,7 @@ svg.jmap{width:100%;height:100%;overflow:hidden;background:#DDEEF7;border-radius
       </button>
     </header>
     <div class="grow">
-      <div id="plant"></div>
+      <div class="grow-l"><button id="tane" class="tane" type="button" aria-label="たねちゃん"></button><div id="plant"></div></div>
       <div class="grow-txt">
         <p id="growMsg"></p>
         <p class="rest-note" id="restNote" hidden>おとなの かたへ：きょうの あそぶ量の上限に なりました。上限は、いちばん下の「おとなのひとへ」を長押しして変えられます。</p>
@@ -529,7 +586,8 @@ svg.jmap{width:100%;height:100%;overflow:hidden;background:#DDEEF7;border-radius
 
   <div class="overlay" id="done" hidden>
     <div class="done-card">
-      <div id="doneArt"></div>
+      <div class="done-art"><div id="doneArt"></div><div id="doneTane" class="tane" aria-hidden="true"></div></div>
+      <p id="doneUp" hidden></p>
       <p id="doneMsg"></p>
       <p id="doneSub"></p>
       <div class="done-btns">
@@ -539,6 +597,7 @@ svg.jmap{width:100%;height:100%;overflow:hidden;background:#DDEEF7;border-radius
     </div>
   </div>
 
+  <div id="taneCheer" class="tane" aria-hidden="true"></div><div id="fx" aria-hidden="true"></div>
   <div class="overlay" id="okaeri" hidden><div class="p-card" id="okaeriCard"></div></div>
   <div class="overlay" id="parent" hidden><div class="p-card" id="parentCard"></div></div>
 </main>
@@ -782,17 +841,62 @@ Object.assign(ICON,{
   flag:ic('<path d="M5 21V4"/><path d="M5 5h13l-3 4 3 4H5"/>'),
   season:ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>')
 });
+/* タイルの絵。あたらしい あそびを 足すときは PIC にも 1つ 足す（無いと ❔ になる） */
+const PIC={maze:'🐵',diff:'🔍',puzzle:'🧩',search:'👀',shadow:'🐇',connect:'✏️',nurie:'🎨',gakki:'🎹',
+  unpitsu:'✍️',word:'💬',keisan:'➕',tenframe:'🔟',sugoroku:'🎲',ookii:'💯',clock:'🕒',dokei:'⏰',money:'💰',joshi:'📝',kazoe:'🖐️',
+  flash:'🎴',dots:'🐞',memory:'🧠',recite:'🎤',esp:'🔮',
+  shape:'🔷',origami:'🦢',pattern:'🚦',compare:'⚖️',position:'📍',group:'🧺',suiri:'🕵️',sankaku:'🔺',reversi:'⚫',shogi:'♟️',ishitori:'⚪',story:'📚',
+  ehon:'📖',nazo:'❓',zukan:'🦖',english:'🔤',kokoro:'💗',map:'🗾',kencho:'🏯',flag:'🎌',sekai:'🌍',season:'🌸'};
+const GLYPH={kana:'あ',katakana:'ア',kanji:'山',num:'123'};
+/* 版と、こんかい 足したもの（おとな向け画面の いちばん下に 出る）。公開の たびに 書きかえる */
+const VER='2026年12月（第8版）',NEWS='こんかい：見た目を作り直しました（たねちゃん、タイルの絵、紙ふぶき、段の表示）。';
+/* さいきん 足した あそび。いちども あそんで いない あいだ「あたらしい」の しるしが つく */
+const NEWG=['sugoroku','reversi','shogi','ishitori'];
+const SECPIC={'あそぶ':['🎈','kana'],'もじ・かず':['✏️','num'],'ひらめき':['✨','puzzle'],'かんがえる':['💡','diff'],'しる・よむ':['📚','maze']};
 function tileEl(id,fn){return h('button',{class:'tile',type:'button','data-g':id,style:`--c:var(--c-${GAMES[id].col})`,onclick:fn},
-  h('span',{class:'paper',html:ICON[id]}),h('span',{class:'name'},GAMES[id].name));}
+  h('span',{class:'paper'},GLYPH[id]?h('span',{class:'glyph'},GLYPH[id]):h('span',{class:'pic emo'},PIC[id]||'❔'),h('i',{class:'lvchip',hidden:''}),h('i',{class:'newchip',hidden:''},'あたらしい')),h('span',{class:'name'},GAMES[id].name));}
+function tileMarks(root){for(const t of (root||document).querySelectorAll('.tile[data-g]')){const id=t.dataset.g,g=GAMES[id],lc=t.querySelector('.lvchip'),nc=t.querySelector('.newchip');if(!lc)continue;
+  const isNew=NEWG.includes(id)&&!S.total[id];nc.hidden=!isNew;lc.hidden=isNew||g.max<=1||!S.total[id];lc.textContent=S.lv[id]>=g.max?'👑':S.lv[id];lc.classList.toggle('top',S.lv[id]>=g.max);}}
 function buildTiles(){
   const box=$('#tiles');box.replaceChildren();
-  for(const sec of SECTIONS)box.append(h('section',{class:'sec'},h('h2',null,sec[0]),h('div',{class:'tiles'},sec[1].map(id=>tileEl(id,()=>startGame(id))))));
+  for(const sec of SECTIONS)box.append(h('section',{class:'sec'},h('h2',null,h('span',{class:'sec-ic emo',style:`--c:var(--c-${(SECPIC[sec[0]]||['⭐','kana'])[1]})`},(SECPIC[sec[0]]||['⭐'])[0]),sec[0]),h('div',{class:'tiles'},sec[1].map(id=>tileEl(id,()=>startGame(id))))));
 }
+/* たねちゃん（このアプリの あんないやく）。mood: ''=ふつう / 'joy'=よろこぶ */
+function taneSVG(mood){const joy=mood==='joy';
+  return '<svg viewBox="0 0 100 112" aria-hidden="true">'
+  +'<g class="tn-sp"><path d="M50 28V13" stroke="#3E8A56" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M50 15C40 15 31 9 30 1c10-1 19 4 20 14z" fill="#4FA36A"/><path d="M50 15c10 0 19-6 20-14-10-1-19 4-20 14z" fill="#6DBB82"/></g>'
+  +(joy?'<ellipse cx="11" cy="52" rx="7" ry="5.5" fill="#B9793F" transform="rotate(-38 11 52)"/><ellipse cx="89" cy="52" rx="7" ry="5.5" fill="#B9793F" transform="rotate(38 89 52)"/>'
+       :'<ellipse cx="12" cy="74" rx="6" ry="7" fill="#B9793F"/><ellipse cx="88" cy="74" rx="6" ry="7" fill="#B9793F"/>')
+  +'<ellipse cx="38" cy="106" rx="9" ry="4.5" fill="#9C6430"/><ellipse cx="62" cy="106" rx="9" ry="4.5" fill="#9C6430"/>'
+  +'<path d="M50 24c23 0 37 21 37 43 0 23-15 38-37 38S13 90 13 67c0-22 14-43 37-43z" fill="#C98A4B"/>'
+  +'<path d="M50 52c15 0 25 11 25 25 0 15-10 24-25 24S25 92 25 77c0-14 10-25 25-25z" fill="#F3D9AC"/>'
+  +'<ellipse cx="28" cy="72" rx="6.5" ry="4.5" fill="#F29CB0" opacity=".85"/><ellipse cx="72" cy="72" rx="6.5" ry="4.5" fill="#F29CB0" opacity=".85"/>'
+  +(joy?'<path d="M31 63q7-9 14 0M55 63q7-9 14 0" stroke="#23373B" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M41 71q9 13 18 0z" fill="#C9484F" stroke="#23373B" stroke-width="2.4" stroke-linejoin="round"/>'
+       :'<g class="tn-eye"><circle cx="38" cy="61" r="5.6" fill="#23373B"/><circle cx="62" cy="61" r="5.6" fill="#23373B"/></g><circle cx="36" cy="59" r="1.9" fill="#fff"/><circle cx="60" cy="59" r="1.9" fill="#fff"/><path d="M43 72q7 6 14 0" stroke="#23373B" stroke-width="3" stroke-linecap="round" fill="none"/>')
+  +'</svg>';}
+const FXC=['#E2587A','#3B93CF','#4FA36A','#EE7A3B','#7C62C4','#D9961A','#F6C83B'];
+const fxOff=()=>(TEST&&window.__fast)||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)||!document.body.animate;
+let lastPt=[innerWidth/2,innerHeight/2];
+addEventListener('pointerdown',e=>{lastPt=[e.clientX,e.clientY];},true);
+const fx={
+  bit(){const z=7+rnd(8),k=rnd(3),e=document.createElement('i');e.style.cssText=`width:${z}px;height:${z}px;background:${pick(FXC)};border-radius:${k===0?'50%':'2px'};`+(k===2?'clip-path:polygon(0 0,100% 0,0 100%);':'');return e;},
+  /* おした ところから いろがみが はじける */
+  burst(x,y,n){if(fxOff())return;const box=$('#fx');for(let i=0;i<(n||10);i++){const e=fx.bit(),a=Math.random()*6.283,d=46+rnd(70),dx=Math.cos(a)*d,dy=Math.sin(a)*d-30;box.append(e);
+    e.animate([{transform:`translate(${x}px,${y}px) rotate(0deg) scale(.4)`,opacity:1},{transform:`translate(${x+dx}px,${y+dy}px) rotate(${rnd(360)}deg) scale(1)`,opacity:1,offset:.55},{transform:`translate(${x+dx*1.15}px,${y+dy+60}px) rotate(${rnd(720)}deg) scale(.9)`,opacity:0}],{duration:680+rnd(260),easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>e.remove();}},
+  /* うえから いろがみが ふる */
+  rain(n){if(fxOff())return;const box=$('#fx'),W=innerWidth,H=innerHeight;for(let i=0;i<(n||34);i++){const e=fx.bit(),x=rnd(W),sw=(rnd(2)?1:-1)*(20+rnd(50));box.append(e);
+    e.animate([{transform:`translate(${x}px,-20px) rotate(0deg)`,opacity:1},{transform:`translate(${x+sw}px,${H*.55}px) rotate(${rnd(540)}deg)`,opacity:1,offset:.6},{transform:`translate(${x-sw*.4}px,${H+20}px) rotate(${rnd(900)}deg)`,opacity:.7}],{duration:1500+rnd(1100),delay:rnd(500),easing:'linear',fill:'backwards'}).onfinish=()=>e.remove();}},
+  /* たねちゃんが したから ぴょこっと でて よろこぶ */
+  peek(){if(fxOff())return;const el=$('#taneCheer');if(!el.firstChild)el.innerHTML=taneSVG('joy');el.classList.remove('up');void el.offsetWidth;el.classList.add('up');}
+};
+{const ok0=sfx.ok;sfx.ok=function(){ok0();fx.burst(lastPt[0],lastPt[1],10);};}
+const TANE_SAY=[['いっしょに あそぼう！','いっしょに遊ぼう！'],['どれに する？','どれにする？'],['きょうも げんきだね','今日も元気だね'],['たねちゃんだよ','たねちゃんだよ']];
 function ymd(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');}
 function renderHome(){
   rollDay();
   const k=S.day.rounds%5,rest=limitReached(),stamped=!!S.stamps[S.day.d],c=S.day.course;
   $('#plant').innerHTML=rest&&S.flowers.length?plantSVG(5,S.flowers[S.flowers.length-1].seed):plantSVG(k,S.nextSeed);
+  $('#tane').innerHTML=taneSVG(rest||stamped?'joy':'');tileMarks();
   $('#growMsg').textContent=rest?'きょうの おはなは ぜんぶ さいたよ。また あした あそぼうね。':k===0?'5かい あそぶと おはなが さくよ':`あと ${5-k}かいで おはなが さくよ`;
   const dots=$('#seedDots');dots.replaceChildren();dots.hidden=rest;
   for(let i=0;i<5;i++)dots.append(h('i',{class:i<k?'on':''}));
@@ -803,7 +907,7 @@ function renderHome(){
     wk.append(h('i',{class:(S.stamps[key]?'on ':'')+(i===dow?'today':'')},lab));});
   {const N=Object.keys(S.stamps).length,cur=N%5,full=Math.floor(N/5),R=['🐵','🐰','🐱','🐻','🐶'],G=['🦀','🐟','🍓','🎁','🍩','🦄','🐳','🌈','🍰','🚀'],tr=$('#train');
     tr.replaceChildren(h('div',{class:'tmsg'},'がんばりれっしゃ'),h('div',{class:'cars'},h('span',{class:'eng emo'},'🚂'),R.map((r,i)=>h('span',{class:'car emo'+(i<cur?' on':'')},i<cur?r:''))),
-      h('div',{class:'tmsg'},full&&cur===0?'ごほうび だよ！ つぎの れっしゃも がんばろう':`あと ${5-cur}にちで ごほうび`),full?h('div',{class:'gifts emo'},Array.from({length:full},(_,i)=>G[i%G.length]).join('')):null);}
+      h('div',{class:'tmsg'},full&&cur===0?'ごほうび だよ！ つぎの れっしゃも がんばろう':`あと ${5-cur}にちで ごほうび`),...(full?[h('div',{class:'gifts emo'},Array.from({length:full},(_,i)=>G[i%G.length]).join(''))]:[]));}
   $('#gardenN').textContent=S.flowers.length;
   for(const t of document.querySelectorAll('#tiles .tile'))t.classList.toggle('rest',rest&&!GAMES[t.dataset.g].free);
   $('#btnEhon').classList.toggle('rest',rest);
@@ -822,7 +926,9 @@ function renderCdots(){const el=$('#cdots'),c=S.day.course,on=!!(curOpts&&curOpt
   if(on)c.steps.forEach((_,i)=>el.append(h('i',{class:i<c.i?'on':i===c.i?'cur':''})));}
 function showFree(){gen++;hush();curGame=null;curOpts={course:true};backTo=null;$('#done').hidden=true;show('play');$('#play').style.setProperty('--c','var(--ink)');renderCdots();
   promptEl.textContent='すきな あそびを えらぼう';lastSay='好きな遊びを選ぼう';say(lastSay);
-  stage.replaceChildren(h('div',{class:'freepick'},shuffle(['maze','diff','puzzle','search','shadow','connect','nurie']).slice(0,3).map(id=>tileEl(id,()=>startGame(id,{course:true})))));foot.replaceChildren();}
+  stage.replaceChildren(h('div',{class:'freepick'},shuffle(['maze','diff','puzzle','search','shadow','connect','nurie']).slice(0,3).map(id=>tileEl(id,()=>startGame(id,{course:true})))));tileMarks(stage);foot.replaceChildren();}
+$('#tane').onclick=()=>{const el=$('#tane'),m=pick(TANE_SAY);el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop');sfx.tick();say(m[1]);
+  const g=$('#growMsg'),keep=g.textContent;g.textContent=m[0];clearTimeout(g._t);g._t=setTimeout(()=>{if(!$('#home').hidden)renderHome();else g.textContent=keep;},2200);};
 const CHEER=['せいかい！よくできたね','そうそう、そのとおり！','ぴんぽーん！','すごいね！','やったね！','じょうずだね！'];
 const nick=()=>(S.set.nick||'').trim();
 const withName=t=>nick()&&Math.random()<.45?`${nick()}、${t}`:t;
@@ -843,7 +949,7 @@ function startGame(id,opts){
     wait:ms=>api.live(wait(ms)),
     say:(t,o)=>api.live(say(t,o)),
     prompt(text,sayText,min){promptEl.textContent=text;lastSay=sayText||text;return api.live(Promise.all([say(lastSay),wait(min||0)]));},
-    cheer(t,min){sfx.ok();return api.live(Promise.all([wait(380).then(()=>gen===my?say(t||withName(pick(CHEER))):0),wait(min||1000)]).then(()=>wait(220)));},
+    cheer(t,min){sfx.ok();fx.peek();return api.live(Promise.all([wait(380).then(()=>gen===my?say(t||withName(pick(CHEER))):0),wait(min||1000)]).then(()=>wait(220)));},
     done(miss){if(gen===my)finishRound(id,miss||0);}
   };
   if(id==='gakki')BGM.stop();else if(S.set.music)BGM.start();
@@ -858,12 +964,13 @@ function finishRound(id,miss){
   if(miss<=1){S.run[id]=(S.run[id]||0)+(miss===0?2:1);S.low[id]=0;if(S.run[id]>=g.up&&S.lv[id]<g.max){S.lv[id]++;S.run[id]=0;}}
   else if(miss>=4){S.run[id]=0;S.low[id]=(S.low[id]||0)+1;if(S.low[id]>=2&&S.lv[id]>1){S.lv[id]--;S.low[id]=0;}}
   else{S.low[id]=0;}
-  if(S.lv[id]>lv0){D.ups[id]=D.ups[id]?[D.ups[id][0],S.lv[id]]:[lv0,S.lv[id]];}
+  lastUp=0;if(S.lv[id]>lv0){D.ups[id]=D.ups[id]?[D.ups[id][0],S.lv[id]]:[lv0,S.lv[id]];lastUp=S.lv[id];}
   let bloomed=null,cdone=false;const c=S.day.course;
   if(S.day.rounds%5===0){bloomed={seed:S.nextSeed,d:S.day.d};S.flowers.push(bloomed);S.day.flowers++;S.nextSeed=1+rnd(1e9);}
   if(curOpts&&curOpts.course&&c&&c.i<c.steps.length){c.i++;if(c.i>=c.steps.length){cdone=true;S.stamps[S.day.d]=1;}}
   save();showDone(bloomed,cdone);
 }
+let lastUp=0;
 const PRAISE=['できたね！','やったね！','すごいね！','じょうずだね！','さいごまで できたね！','がんばったね！'];
 function showDone(bloomed,cdone){
   const c=S.day.course,inC=!!(curOpts&&curOpts.course&&c&&!cdone&&c.i<c.steps.length),rest=limitReached()&&!inC,k=S.day.rounds%5;
@@ -877,6 +984,9 @@ function showDone(bloomed,cdone){
   setTimeout(()=>say(voice),T(450));
   nx.textContent=inC?'つぎへ':'つぎも あそぶ';nx.hidden=cdone||rest;nx.disabled=hm.disabled=true;
   setTimeout(()=>{nx.disabled=hm.disabled=false;},T(900));
+  $('#doneTane').innerHTML=taneSVG('joy');{const dt=$('#doneTane');dt.classList.remove('hop');void dt.offsetWidth;dt.classList.add('hop');}
+  {const up=$('#doneUp');up.hidden=!lastUp;if(lastUp)up.textContent=`⭐ だん ${lastUp} に あがったよ！`;}
+  fx.rain(cdone||bloomed||lastUp?46:22);lastUp=0;
   $('#done').hidden=false;
 }
 $('#btnNext').onclick=()=>{const c=S.day.course;if(curOpts&&curOpts.course&&c&&c.i<c.steps.length)courseStep();else startGame(curGame);};
@@ -3221,7 +3331,8 @@ function renderParent(){
           h('button',{class:'p-btn',type:'button','aria-label':'むずかしくする',onclick:()=>{if(S.lv[id]<GAMES[id].max){S.lv[id]++;S.run[id]=0;save();renderParent();}}},'＋')))),
       h('p',{class:'p-small'},`なぞった ひらがな：${traced} / 46字。ひらがなはレベル2から「自分で書く」が加わります。`)),
     h('div',null,h('h3',null,'つかいかた'),
-      h('p',{class:'p-small'},'きろくはこの端末にだけ保存され、iPhoneとiPadでは別々になります。')),
+      h('p',{class:'p-small'},'きろくはこの端末にだけ保存され、iPhoneとiPadでは別々になります。'),
+      h('p',{class:'p-small'},`いまの版：${VER}。${NEWS}`)),
     h('div',{class:'p-row'},resetBtn,h('button',{class:'btn solid',type:'button',onclick:()=>{$('#parent').hidden=true;}},'とじる')),
     h('p',{class:'p-small'},'書き順データ：KanjiVG © Ulrich Apel（CC BY-SA 3.0）／地図データ：地球地図日本（国土地理院）を加工')
   );
