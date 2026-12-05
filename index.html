@@ -394,6 +394,18 @@ svg.jmap{width:100%;height:100%;overflow:hidden;background:#DDEEF7;border-radius
 .auto:disabled{opacity:.35}
 .foot-links{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:6px}
 .foot-links .parent-link{margin-top:0}
+.okaeri-link{font-size:13px;font-weight:700;color:var(--ink);padding:8px 14px;border-radius:999px;background:var(--card);box-shadow:0 2px 0 var(--line);margin-top:6px}
+.ok-big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ok-big div{background:var(--bg);border-radius:12px;padding:8px 4px;text-align:center}
+.ok-big b{display:block;font-size:24px;line-height:1.2}
+.ok-big span{font-size:11px;color:var(--ink-soft)}
+.ok-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.ok-list li{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px}
+.ok-praise{background:#FFF6D6;border-radius:12px;padding:12px 14px;font-size:16px;font-weight:700;line-height:1.6}
+.ok-praise small{display:block;font-size:11px;font-weight:500;color:var(--ink-soft)}
+.ok-week{display:flex;gap:4px;align-items:flex-end;height:64px}
+.ok-week div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;font-size:10px;color:var(--ink-soft);height:100%}
+.ok-week i{display:block;width:70%;background:var(--good);border-radius:4px 4px 2px 2px;min-height:2px}
 .pon-link{font-size:13px;font-weight:700;color:var(--c-diff);text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--card);box-shadow:0 2px 0 var(--line)}
 .sil{filter:brightness(0);opacity:.85}
 .shq .mx{display:inline-block;width:min(26cqw,26cqh,170px);aspect-ratio:1}.shq .mx svg{width:100%;height:100%}
@@ -472,7 +484,7 @@ svg.jmap{width:100%;height:100%;overflow:hidden;background:#DDEEF7;border-radius
       </div>
     </div>
     <div id="tiles"></div>
-    <div class="foot-links"><a class="pon-link" href="pon/" target="_blank" rel="noopener"><span class="emo">🫧</span> さわってぽん（おにいちゃん）</a><button class="parent-link" id="btnParent" type="button">おとなのひとへ（ながおし）</button></div>
+    <div class="foot-links"><a class="pon-link" href="pon/" target="_blank" rel="noopener"><span class="emo">🫧</span> さわってぽん（おにいちゃん）</a><button class="okaeri-link" id="btnOkaeri" type="button">🌟 きょうの できたこと</button><button class="parent-link" id="btnParent" type="button">おとなのひとへ（ながおし）</button></div>
   </section>
 
   <section class="screen" id="play" hidden>
@@ -506,6 +518,7 @@ svg.jmap{width:100%;height:100%;overflow:hidden;background:#DDEEF7;border-radius
     </div>
   </div>
 
+  <div class="overlay" id="okaeri" hidden><div class="p-card" id="okaeriCard"></div></div>
   <div class="overlay" id="parent" hidden><div class="p-card" id="parentCard"></div></div>
 </main>
 
@@ -585,11 +598,11 @@ const SECTIONS=[['あそぶ',['maze','diff','puzzle','search','shadow','connect'
   ['かんがえる',['shape','origami','pattern','compare','position','group','suiri','sankaku','story']],['しる・よむ',['ehon','nazo','zukan','english','kokoro','map','kencho','flag','sekai','season']]];
 const ORDER=SECTIONS.flatMap(x=>x[1]);
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function newDay(){return{d:today(),rounds:0,flowers:0,plays:{}};}
+function newDay(){return{d:today(),rounds:0,flowers:0,plays:{},ups:{},perfect:0,ms:0,first:{}};}
 function fresh(){return{v:1,lv:Object.fromEntries(ORDER.map(k=>[k,1])),run:{},low:{},kana:{},rot:{num:0,clock:0},
   flowers:[],nextSeed:1+rnd(1e9),day:newDay(),total:{},stamps:{},hist:{},rc:{i:0,n:0},seen:{},ehon:{},
   set:{voice:true,sound:true,limit:5,rate:1,vname:'',home:0,m:2,music:true,musicVol:.5,tone:'soft',nick:''}};}
-function archive(st){if(st.day&&st.day.rounds){st.hist[st.day.d]={r:st.day.rounds,f:st.day.flowers||0};const ks=Object.keys(st.hist).sort();while(ks.length>30)delete st.hist[ks.shift()];}}
+function archive(st){if(st.day&&st.day.rounds){st.hist[st.day.d]={r:st.day.rounds,f:st.day.flowers||0,u:Object.keys(st.day.ups||{}).length,m:Math.round((st.day.ms||0)/60000),p:st.day.plays||{}};const ks=Object.keys(st.hist).sort();while(ks.length>30)delete st.hist[ks.shift()];}}
 function load(){
   const st=fresh();let o=null;
   try{const raw=localStorage.getItem(KEY);if(raw)o=JSON.parse(raw);}catch(e){}
@@ -789,8 +802,9 @@ const CHEER=['せいかい！よくできたね','そうそう、そのとおり
 const nick=()=>(S.set.nick||'').trim();
 const withName=t=>nick()&&Math.random()<.45?`${nick()}、${t}`:t;
 const dead=new Promise(()=>{});
+let gameT0=0;
 function startGame(id,opts){
-  rollDay();
+  rollDay();gameT0=Date.now();
   const inCourse=!!(opts&&opts.course);
   if(limitReached()&&!inCourse&&!GAMES[id].free){goHome();say('きょうのお花は、ぜんぶ咲いたよ。また明日、いっしょに遊ぼうね');const n=$('#restNote');n.classList.remove('wob');void n.offsetWidth;n.classList.add('wob');return;}
   gen++;const my=gen;curGame=id;curOpts=opts||{};backTo=null;if(TEST)window.__solve=null;
@@ -813,11 +827,13 @@ function startGame(id,opts){
 }
 function finishRound(id,miss){
   gen++;
-  const g=GAMES[id];
+  const g=GAMES[id],lv0=S.lv[id],D=S.day;D.ups=D.ups||{};D.first=D.first||{};D.perfect=(D.perfect||0)+(miss===0?1:0);
+  if(gameT0)D.ms=(D.ms||0)+Math.min(Date.now()-gameT0,10*60e3);gameT0=0;if(!S.total[id])D.first[id]=1;
   S.total[id]=(S.total[id]||0)+1;S.day.plays[id]=(S.day.plays[id]||0)+1;S.day.rounds++;
   if(miss<=1){S.run[id]=(S.run[id]||0)+(miss===0?2:1);S.low[id]=0;if(S.run[id]>=g.up&&S.lv[id]<g.max){S.lv[id]++;S.run[id]=0;}}
   else if(miss>=4){S.run[id]=0;S.low[id]=(S.low[id]||0)+1;if(S.low[id]>=2&&S.lv[id]>1){S.lv[id]--;S.low[id]=0;}}
   else{S.low[id]=0;}
+  if(S.lv[id]>lv0){D.ups[id]=D.ups[id]?[D.ups[id][0],S.lv[id]]:[lv0,S.lv[id]];}
   let bloomed=null,cdone=false;const c=S.day.course;
   if(S.day.rounds%5===0){bloomed={seed:S.nextSeed,d:S.day.d};S.flowers.push(bloomed);S.day.flowers++;S.nextSeed=1+rnd(1e9);}
   if(curOpts&&curOpts.course&&c&&c.i<c.steps.length){c.i++;if(c.i>=c.steps.length){cdone=true;S.stamps[S.day.d]=1;}}
@@ -3096,6 +3112,30 @@ function renderParent(){
 document.addEventListener('visibilitychange',()=>{if(document.hidden){BGM.stop();try{AC&&AC.suspend();}catch(e){}}else{hush();try{AC&&AC.resume();}catch(e){}if(S.set.music&&curGame!=='gakki')BGM.start();if(!$('#home').hidden)renderHome();}});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 buildTiles();renderHome();
+
+/* ---- きょうの できたこと（おかえりカード） ---- */
+function renderOkaeri(){rollDay();const D=S.day,card=$('#okaeriCard'),ups=Object.entries(D.ups||{}),plays=ORDER.filter(id=>D.plays[id]).sort((a,b)=>D.plays[b]-D.plays[a]),firsts=Object.keys(D.first||{}).filter(id=>GAMES[id]),mins=Math.round((D.ms||0)/60000);
+  const N=Object.keys(S.stamps).length,cur=N%5,stamped=!!S.stamps[D.d],nm=GAMES;
+  const praise=[];
+  if(ups.length){const [id,[a,b]]=ups.sort((x,y)=>(y[1][1]-y[1][0])-(x[1][1]-x[1][0]))[0];praise.push(`「${nm[id].name}」が ${b}だんに あがったね！`);}
+  if(stamped)praise.push(`きょうの10ぷん、さいごまで できたね。がんばりれっしゃ ${cur||5}りょうめ！`);
+  if(firsts.length)praise.push(`はじめての「${nm[firsts[0]].name}」に ちょうせんしたね。`);
+  if(D.perfect>=3)praise.push(`ぜんもん せいかいが ${D.perfect}かいも あったよ。`);
+  if(!praise.length&&D.rounds)praise.push(`「${nm[plays[0]].name}」を ${D.plays[plays[0]]}かい がんばったね。`);
+  const days=[];for(let i=6;i>=0;i--){const t=new Date();t.setDate(t.getDate()-i);const k=ymd(t),r=k===D.d?D.rounds:(S.hist[k]?S.hist[k].r:0);days.push([k,r]);}
+  const mx=Math.max(5,...days.map(d=>d[1]));
+  card.replaceChildren(
+    h('h2',null,'🌟 きょうの できたこと'),
+    D.rounds?h('div',{class:'ok-praise'},h('small',null,'こう ほめてみてください'),praise.slice(0,2).map(t=>h('div',null,t))):h('div',{class:'ok-praise'},'きょうは まだ あそんで いません。',h('small',null,'「あした いっしょに 10ぷん やろうか」と さそってみてください。')),
+    h('div',{class:'ok-big'},h('div',null,h('b',null,D.rounds),h('span',null,'あそんだ かず')),h('div',null,h('b',null,D.ms&&mins<1?'1分未満':mins+'分'),h('span',null,'あそんだ時間（めやす）')),h('div',null,h('b',null,stamped?'◎':'－'),h('span',null,'きょうの10ぷん'))),
+    ups.length?h('div',null,h('h3',null,'段が上がったもの'),h('ul',{class:'ok-list'},ups.map(([id,[a,b]])=>h('li',null,`${nm[id].name}：${a}だん → ${b}だん（ぜんぶで ${nm[id].max}だん）`)))):null,
+    plays.length?h('div',null,h('h3',null,'あそんだもの'),h('ul',{class:'ok-list'},plays.map(id=>h('li',null,`${firsts.includes(id)?'🆕 ':''}${nm[id].name}　${D.plays[id]}かい（いま ${S.lv[id]}だん）`)))):null,
+    h('div',null,h('h3',null,'この1週間（あそんだ回数）'),h('div',{class:'ok-week'},days.map(([k,r])=>h('div',null,r?String(r):'',h('i',{style:`height:${Math.round(r/mx*48)}px`}),`${+k.slice(8)}${S.stamps[k]?'◎':''}`)))),
+    h('p',{class:'p-small',style:'margin:0'},'◎は「きょうの10ぷん」ができた日。あそんだ時間は、問題をといている間のめやすです。この端末の中の記録だけを表示しています。'),
+    h('div',{class:'p-row'},h('button',{class:'btn solid',type:'button',onclick:()=>{$('#okaeri').hidden=true;}},'とじる')));
+}
+$('#btnOkaeri').onclick=()=>{renderOkaeri();$('#okaeri').hidden=false;$('#okaeriCard').scrollTop=0;};
+
 })();
 </script>
 </body>
