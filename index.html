@@ -3165,7 +3165,7 @@ async function gameIshitori(api){const lv=api.lv,n=[5,7,7,9].lv(lv);let b=Array.
     for(let y=0;y<n;y++)for(let x=0;x<n;x++){const v=b[y][x];if(v){const atari=lv<=2&&goGroup(b,n,y,x).libs.length===1;svg.append(s('circle',{cx:pad+x*u,cy:pad+y*u,r:u*.45,fill:v>0?'#222':'#fafafa',stroke:atari?'#E5484D':'#333','stroke-width':atari?1.4:.4}));if(last&&last[0]===y&&last[1]===x)svg.append(s('circle',{cx:pad+x*u,cy:pad+y*u,r:u*.12,fill:v>0?'#fff':'#222'}));}}
     for(let y=0;y<n;y++)for(let x=0;x<n;x++){const r=s('rect',{x:pad+x*u-u/2,y:pad+y*u-u/2,width:u,height:u,fill:'transparent',class:'go-hit'});r.dataset.y=y;r.dataset.x=x;svg.append(r);}};
   draw();
-  while(guard++<n*n){info.textContent='きみの ばん（くろ）';if(guard===1)api.say(lv<=2?'くろの いしを おいてね。あかい わの いしは、あと 1つで とれるよ':'くろの いしを おいてね');
+  while(guard++<n*n){let any=false;for(let y=0;y<n&&!any;y++)for(let x=0;x<n&&!any;x++)if(goTry(b,n,y,x,1))any=true;if(!any)break;info.textContent='きみの ばん（くろ）';if(guard===1)api.say(lv<=2?'くろの いしを おいてね。あかい わの いしは、あと 1つで とれるよ':'くろの いしを おいてね');
     const mv=await childPick(api,r=>{svg.onclick=e=>{const t=e.target.closest('.go-hit');if(!t)return;const y=+t.dataset.y,x=+t.dataset.x,tr=goTry(b,n,y,x,1);if(!tr){api.say(b[y][x]?'そこには もう いしが あるよ':'そこに おくと すぐ とられちゃうよ');return;}svg.onclick=null;r([y,x,tr]);};
       if(TEST)window.__solve=()=>{const opts=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++){const t=goTry(b,n,y,x,1);if(t)opts.push([y,x,t]);}window.__solve=null;svg.onclick=null;r(pick(opts));};});
     b=mv[2].b;sfx.ok();draw([mv[0],mv[1]]);if(mv[2].cap){res=1;break;}
