@@ -42,6 +42,7 @@ async function gameReversi(api){const lv=api.lv;let b=Array.from({length:6},()=>
     const op2=rvMoves(b,-1);if(op2.length){info.textContent='しろの ばん…';await api.wait(500);const m=rvAI(b,lv);b=rvPlay(b,m,-1);draw(null,m);await api.wait(400);}}
   const [k,w]=draw();const res=k>w?0:k===w?1:4;await api.say(k>w?`くろ ${k}、しろ ${w}。きみの かち！`:k===w?'ひきわけ！':`くろ ${k}、しろ ${w}。しろの かち。つぎは かどを ねらってみよう`);api.done(res);}
 /* --- ミニしょうぎ（3×4）：王・飛・角・歩（と）。とった こまは つかえる。王を とるか、王が むこうの はしに ぶじに つけば かち --- */
+const SG_Y={K:'おう',R:'ひしゃ',B:'かく',P:'ふ',T:'と'};
 const SG_MV={K:[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]],R:[[-1,0],[1,0],[0,-1],[0,1]],B:[[-1,-1],[-1,1],[1,-1],[1,1]],P:[[-1,0]],T:[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,0]]},SG_NM={K:'王',R:'飛',B:'角',P:'歩',T:'と'},SG_V={K:1000,R:5,B:5,P:1,T:6};
 const sgInit=()=>({b:[[{t:'B',o:-1},{t:'K',o:-1},{t:'R',o:-1}],[null,{t:'P',o:-1},null],[null,{t:'P',o:1},null],[{t:'B',o:1},{t:'K',o:1},{t:'R',o:1}]].map(r=>r.map(x=>x&&{...x})),hand:{1:[],'-1':[]}});
 function sgMoves(st,p){const out=[];for(let r=0;r<4;r++)for(let c=0;c<3;c++){const x=st.b[r][c];if(!x||x.o!==p)continue;for(const[dr,dc]of SG_MV[x.t]){const y=r+dr*p,z=c+dc*p;if(y<0||y>3||z<0||z>2)continue;const t=st.b[y][z];if(t&&t.o===p)continue;out.push({f:[r,c],to:[y,z]});}}
@@ -71,9 +72,9 @@ async function gameShogi(api){const lv=api.lv;let st=sgInit(),sel=null,turn=0;
       if(sel){const mm=legal.find(m=>(sel.d?m.d===sel.d:m.f&&m.f[0]===sel.f[0]&&m.f[1]===sel.f[1])&&m.to[0]===rr&&m.to[1]===cc);if(mm){resolveMove=null;r(mm);return;}}
       if(x&&x.o===1){sel={f:[rr,cc]};draw(legal.filter(m=>m.f&&m.f[0]===rr&&m.f[1]===cc));}else if(sel){api.say('そこには いけないよ');}};});
       if(TEST)window.__solve=()=>{window.__solve=null;resolveMove=null;r(pick(legal));};});
-    const before=st;st=sgPlay(st,m,1);sel=null;draw();sfx.ok();if(st.cap)await api.say(`${SG_NM[st.cap]}を とった！`);let w=sgWinner(st,1);if(w){res=w;break;}
-    info.textContent='あいての ばん…';await api.wait(600);const cm=sgAI(st,lv);st=sgPlay(st,cm,-1);draw();if(cm.to)cells[cm.to[0]*3+cm.to[1]].classList.add('last');if(st.cap)await api.say(`あ、${SG_NM[st.cap]}を とられた`);w=sgWinner(st,-1);if(w){res=w;break;}await api.wait(250);}
-  await api.say(res>0?'きみの かち！ すごい！':res<0?'あいての かち。つぎは 王を まもりながら せめてみよう':'ここまで。いい しょうぶだったね');api.done(res>0?0:res<0?4:1);}
+    const before=st;st=sgPlay(st,m,1);sel=null;draw();sfx.ok();if(st.cap)await api.say(`${SG_Y[st.cap]}を とった！`);let w=sgWinner(st,1);if(w){res=w;break;}
+    info.textContent='あいての ばん…';await api.wait(600);const cm=sgAI(st,lv);st=sgPlay(st,cm,-1);draw();if(cm.to)cells[cm.to[0]*3+cm.to[1]].classList.add('last');if(st.cap)await api.say(`あ、${SG_Y[st.cap]}を とられた`);w=sgWinner(st,-1);if(w){res=w;break;}await api.wait(250);}
+  await api.say(res>0?'きみの かち！ すごい！':res<0?'あいての かち。つぎは おうを まもりながら せめてみよう':'ここまで。いい しょうぶだったね');api.done(res>0?0:res<0?4:1);}
 /* --- いしとり（囲碁の入口）：さきに あいての いしを 1つでも とったら かち --- */
 function goGroup(b,n,y,x){const col=b[y][x],seen=new Set([y*n+x]),st=[[y,x]],libs=new Set();while(st.length){const[cy,cx]=st.pop();for(const[dy,dx]of[[1,0],[-1,0],[0,1],[0,-1]]){const ny=cy+dy,nx=cx+dx;if(ny<0||nx<0||ny>=n||nx>=n)continue;const v=b[ny][nx];if(!v)libs.add(ny*n+nx);else if(v===col&&!seen.has(ny*n+nx)){seen.add(ny*n+nx);st.push([ny,nx]);}}}return{stones:[...seen],libs:[...libs]};}
 function goTry(b,n,y,x,p){if(b[y][x])return null;const nb=b.map(r=>r.slice());nb[y][x]=p;let cap=0;for(const[dy,dx]of[[1,0],[-1,0],[0,1],[0,-1]]){const ny=y+dy,nx=x+dx;if(ny<0||nx<0||ny>=n||nx>=n||nb[ny][nx]!==-p)continue;const g=goGroup(nb,n,ny,nx);if(!g.libs.length){cap+=g.stones.length;g.stones.forEach(k=>nb[k/n|0][k%n]=0);}}

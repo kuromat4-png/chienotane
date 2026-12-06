@@ -250,8 +250,8 @@ async function memDigits(api){const len=[2,3,3,4,4,5,6,7,8,9].lv(api.lv);let mis
     await api.cheer();}
   api.done(miss);
 }
-async function memColor(api){const k=[2,3,3,4,4,5,6,6,7,8].lv(api.lv);let miss=0;
-  for(let r=0;r<2;r++){const shapes=shuffle([0,1,2,4,5,6]).slice(0,k),cols=shuffle(TOK_COL).slice(0,k);
+async function memColor(api){const k=[2,3,3,4,4,5,5,6,6,6].lv(api.lv),MC=TOK_COL.concat(['#EE6FB8','#23373B','#9C6430']);let miss=0;
+  for(let r=0;r<2;r++){const shapes=shuffle([0,1,2,4,5,6]).slice(0,k),cols=shuffle(MC).slice(0,k);
     const svg=s('svg',{viewBox:`0 0 ${k*30} 34`});shapes.forEach((sh,i)=>svg.append(shp(sh,cols[i],15+i*30,17,12)));
     stage.replaceChildren(h('div',{class:'qa'},h('div',{class:'qa-q card'},svg)));foot.replaceChildren();
     await api.prompt('かたちと いろを おぼえてね','形と色を覚えてね',1800+k*500);

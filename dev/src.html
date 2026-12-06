@@ -685,7 +685,7 @@ function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 function newDay(){return{d:today(),rounds:0,flowers:0,plays:{},ups:{},perfect:0,ms:0,first:{}};}
 function fresh(){return{v:1,lv:Object.fromEntries(ORDER.map(k=>[k,1])),run:{},low:{},kana:{},rot:{num:0,clock:0},
   flowers:[],nextSeed:1+rnd(1e9),day:newDay(),total:{},stamps:{},hist:{},rc:{i:0,n:0},seen:{},ehon:{},
-  set:{voice:true,sound:true,limit:5,rate:1,vname:'',home:0,m:2,music:true,musicVol:.5,tone:'soft',nick:''}};}
+  set:{voice:true,sound:true,limit:5,rate:1,vname:'',home:0,m:2,music:true,musicVol:.5,mstyle:'genki',tone:'soft',nick:''}};}
 function archive(st){if(st.day&&st.day.rounds){st.hist[st.day.d]={r:st.day.rounds,f:st.day.flowers||0,u:Object.keys(st.day.ups||{}).length,m:Math.round((st.day.ms||0)/60000),p:st.day.plays||{}};const ks=Object.keys(st.hist).sort();while(ks.length>30)delete st.hist[ks.shift()];}}
 function load(){
   const st=fresh();let o=null;
@@ -713,7 +713,7 @@ function tone(f,t0,dur,vol,type){if(!S.set.sound)return;const a=ac();if(!a)retur
   try{const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;const t=a.currentTime+t0;
     g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol||.11,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
     o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+.05);}catch(e){}}
-/* ---- おんがく：オルゴール風の音（自作の合成音）。メロディは作者不詳の民謡・古い童謡など著作権の切れた曲だけ ---- */
+/* ---- おんがく：自作の合成音。メロディは自作の曲か、作者不詳の民謡・古い童謡など著作権の切れた曲だけ ---- */
 const mf=n=>440*Math.pow(2,(n-69)/12);
 function bell(dest,f,t,dur,vol){const a=AC;try{
   [[1,1],[2,.32],[3.01,.12],[4.2,.05]].forEach(([k,v])=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f*k;
@@ -728,23 +728,88 @@ const SONGS=[
  {n:'かえるのうた',b:92,m:[[60,1],[62,1],[64,1],[65,1],[64,1],[62,1],[60,2],[64,1],[65,1],[67,1],[69,1],[67,1],[65,1],[64,2],[60,2],[60,2],[60,2],[60,2],[60,.5],[60,.5],[62,.5],[62,.5],[64,.5],[64,.5],[65,.5],[65,.5],[64,1],[62,1],[60,2]],ch:[48,48,48,48,48,48,48,48]},
  {n:'ブラームスのこもりうた',b:72,m:[[64,.5],[64,.5],[67,2],[64,.5],[64,.5],[67,2],[64,.5],[67,.5],[72,1],[71,1.5],[69,.5],[69,1],[67,2],[62,.5],[64,.5],[65,1],[62,1],[62,.5],[64,.5],[65,2],[62,.5],[65,.5],[71,.5],[69,.5],[67,1],[71,1],[72,3]],ch:[48,48,48,53,55,55,55,48]}
 ];
-const BGM={on:false,timer:0,bus:null,song:0,i:0,next:0,bar:0,duck:1,
+/* ---- げんき（ダンス）の曲。k=主音、b=テンポ、m=[音,拍]（0=休み）、cs=和音を変える間隔（拍）、mo=流す月。
+   和音はメロディから自動でつける（harmonize）。入れてよいのは、自作の曲と、作者不詳の民謡・権利の切れた古い曲だけ。
+   今も権利のある曲（アニメ・テレビ・はやりの子どもの歌など）のメロディは入れない ---- */
+const song=n=>SONGS.find(x=>x.n===n).m;
+const MAC=[[60,1],[60,1],[60,1],[55,1],[57,1],[57,1],[55,2],[64,1],[64,1],[62,1],[62,1],[60,3],[55,1],[60,1],[60,1],[60,1],[55,1],[57,1],[57,1],[55,2],[64,1],[64,1],[62,1],[62,1],[60,4]];
+const PYON1=[[67,.5],[67,.5],[0,.5],[67,.5],[69,.5],[67,.5],[64,1],[65,.5],[65,.5],[0,.5],[65,.5],[67,.5],[65,.5],[62,1]];
+const GENKI=[
+ {n:'たねちゃんマーチ',b:126,k:60,m:[[64,.5],[67,.5],[69,1],[67,1],[64,1],[60,.5],[62,.5],[64,1],[62,2],[64,.5],[67,.5],[69,1],[67,1],[64,1],[62,.5],[64,.5],[62,1],[60,2],
+   [69,1],[69,.5],[71,.5],[72,1],[69,1],[67,1],[64,.5],[67,.5],[69,2],[65,1],[65,.5],[67,.5],[69,1],[65,1],[64,1],[62,1],[67,2],
+   [64,.5],[67,.5],[69,1],[67,1],[64,1],[60,.5],[62,.5],[64,1],[62,2],[64,.5],[67,.5],[69,1],[67,1],[64,1],[62,.5],[64,.5],[62,1],[60,2]]},
+ {n:'アルプスいちまんじゃく',b:112,k:60,m:[[60,.5],[60,.5],[62,.5],[64,.5],[60,.5],[64,.5],[62,.5],[55,.5],[60,.5],[60,.5],[62,.5],[64,.5],[60,1],[59,1],
+   [60,.5],[60,.5],[62,.5],[64,.5],[65,.5],[64,.5],[62,.5],[60,.5],[59,.5],[55,.5],[57,.5],[59,.5],[60,1],[60,1],
+   [69,.5],[71,.5],[69,.5],[67,.5],[69,.5],[71,.5],[72,1],[67,.5],[69,.5],[67,.5],[65,.5],[64,1],[67,1],
+   [69,.5],[71,.5],[69,.5],[67,.5],[69,.5],[71,.5],[72,.5],[69,.5],[67,.5],[72,.5],[71,.5],[74,.5],[72,1],[72,1]]},
+ {n:'ぴょんぴょんダンス',b:132,k:60,m:PYON1.concat([[64,.5],[64,.5],[67,.5],[72,.5],[71,.5],[69,.5],[67,1],[65,.5],[64,.5],[62,.5],[64,.5],[60,2]],
+   PYON1,[[64,.5],[67,.5],[72,.5],[74,.5],[76,1],[74,1],[72,1],[71,.5],[74,.5],[72,2]],
+   [[69,.5],[69,.5],[72,1],[69,.5],[67,.5],[64,1],[65,.5],[65,.5],[69,1],[67,2],[69,.5],[69,.5],[72,1],[74,.5],[72,.5],[71,1],[67,1],[0,1],[67,.5],[69,.5],[71,1]],
+   PYON1,[[64,.5],[67,.5],[72,.5],[74,.5],[76,1],[74,1],[72,1],[71,.5],[74,.5],[72,2]])},
+ {n:'きらきらぼし',b:116,k:60,cs:2,m:song('きらきらぼし')},
+ {n:'まきばの うた',b:126,k:60,m:MAC.concat(MAC)},
+ {n:'おさんぽポンポン',b:112,k:60,m:[[60,1],[64,.5],[67,.5],[72,1],[67,1],[69,.5],[67,.5],[65,.5],[64,.5],[62,2],[62,1],[65,.5],[69,.5],[71,1],[69,1],[67,.5],[65,.5],[64,.5],[62,.5],[60,2],
+   [72,.5],[72,.5],[71,.5],[69,.5],[67,1],[64,1],[65,.5],[65,.5],[64,.5],[62,.5],[60,1],[0,1],[72,.5],[72,.5],[71,.5],[69,.5],[67,1],[72,1],[71,.5],[69,.5],[71,.5],[74,.5],[72,2],
+   [60,1],[64,.5],[67,.5],[72,1],[67,1],[69,.5],[67,.5],[65,.5],[64,.5],[62,2],[62,1],[65,.5],[69,.5],[71,1],[69,1],[67,.5],[65,.5],[64,.5],[62,.5],[60,2]]},
+ {n:'かえるのうた',b:120,k:60,cs:2,m:song('かえるのうた')},
+ {n:'ジングルベル',b:132,k:60,mo:[11,12],m:[[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],[65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,1],[64,.5],[64,.5],
+   [64,1],[62,1],[62,1],[64,1],[62,2],[67,2],[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],[65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,1],[64,.5],[64,.5],[67,1],[67,1],[65,1],[62,1],[60,4]]},
+ {n:'メリーさんのひつじ',b:124,k:60,m:song('メリーさんのひつじ')},
+ {n:'ロンドンばし',b:124,k:60,cs:2,m:song('ロンドンばし')},
+ {n:'ちょうちょう',b:124,k:60,m:song('ちょうちょう')}
+];
+/* メロディに合う和音（主音からの音程 0=Ⅰ 7=Ⅴ 5=Ⅳ 9=Ⅵ 2=Ⅱ）を区切りごとに選ぶ。最後はⅠ */
+function harmonize(sg){const cs=sg.cs||2,k=sg.k%12,L=sg.m.reduce((x,y)=>x+y[1],0),W=Math.max(1,Math.ceil(L/cs-1e-6)),out=[];
+  const C=[[0,.3],[7,.2],[5,.15],[9,0],[2,-.3]];
+  for(let w=0;w<W;w++){const a=w*cs,b=a+cs;let best=0,bs=-1e9;
+    for(const [r,pr] of C){const tn=[r,r+(r===9||r===2?3:4),r+7].map(x=>(x+k)%12);let sc=pr,p=0;
+      for(const [n,d] of sg.m){const s0=p,e0=p+d;p=e0;if(!n||e0<=a+1e-9||s0>=b-1e-9)continue;const ov=Math.min(e0,b)-Math.max(s0,a),on=Math.abs((s0-a)%1)<1e-6;
+        sc+=tn.includes(n%12)?ov*(on?1.2:.8):-ov*.35;}
+      if((w===W-1||w===0)&&r===0)sc+=w?100:1;
+      if(sc>bs){bs=sc;best=r;}}
+    out.push(best);}
+  return out;}
+let NOISE=null;
+function noiseBuf(a){if(!NOISE||NOISE.sampleRate!==a.sampleRate){NOISE=a.createBuffer(1,Math.floor(a.sampleRate*.5),a.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}return NOISE;}
+function drum(dest,kind,t){const a=AC;try{
+  if(kind==='k'){const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(50,t+.12);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.55,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g);g.connect(dest);o.start(t);o.stop(t+.3);return;}
+  const sr=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();sr.buffer=noiseBuf(a);
+  if(kind==='s'){f.type='bandpass';f.frequency.value=1800;f.Q.value=.7;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.55,t+.003);g.gain.exponentialRampToValueAtTime(.001,t+.17);}
+  else{f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.4,t+.002);g.gain.exponentialRampToValueAtTime(.001,t+.05);}
+  sr.connect(f);f.connect(g);g.connect(dest);sr.start(t,Math.random()*.2);sr.stop(t+.25);}catch(e){}}
+function pluck(dest,f,t,dur,vol,type,cut){const a=AC;try{const o=a.createOscillator(),fl=a.createBiquadFilter(),g=a.createGain();o.type=type||'square';o.frequency.value=f;
+  fl.type='lowpass';fl.frequency.setValueAtTime(cut,t);fl.frequency.exponentialRampToValueAtTime(Math.max(250,cut*.4),t+Math.max(.08,dur));
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.setTargetAtTime(vol*.6,t+.02,.07);g.gain.setTargetAtTime(.0001,t+Math.max(.05,dur*.9),.04);
+  o.connect(fl);fl.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.4);}catch(e){}}
+const BGM={on:false,timer:0,bus:null,duck:1,list:null,song:0,sg:null,spb:.5,t0:0,mi:0,mt:0,bi:0,L:0,
+  genki(){return S.set.mstyle!=='shizuka';},
   ensure(){const a=ac();if(!a)return null;if(!this.bus){this.bus=a.createGain();this.bus.gain.value=0;this.bus.connect(a.destination);}return a;},
-  level(){return (S.set.musicVol||.5)*.16*this.duck;},
+  level(){return (S.set.musicVol||.5)*(this.genki()?.12:.16)*(this.duck<1?(this.genki()?.2:.3):1);},
   setDuck(d){this.duck=d;const a=AC;if(this.bus&&a&&this.on)try{this.bus.gain.setTargetAtTime(this.level(),a.currentTime,.25);}catch(e){}},
+  list0(){if(!this.genki())return SONGS;const mo=new Date().getMonth()+1;return GENKI.filter(g=>!g.mo||g.mo.includes(mo));},
+  key(){return this.genki()?'bgm2':'bgm';},
+  load(t){const sg=this.sg=this.list[this.song];this.spb=60/sg.b;this.t0=t;this.mi=0;this.mt=0;this.bi=0;this.L=sg.m.reduce((x,y)=>x+y[1],0);if(sg.k&&!sg.hr)sg.hr=harmonize(sg);},
   start(){if(this.on||!S.set.music||(TEST&&window.__fast))return;const a=this.ensure();if(!a)return;this.on=true;
-    this.song=(S.rot.bgm||0)%SONGS.length;this.i=0;this.next=a.currentTime+.3;this.bar=0;
+    this.list=this.list0();this.song=(S.rot[this.key()]||0)%this.list.length;this.load(a.currentTime+.3);
     try{this.bus.gain.cancelScheduledValues(a.currentTime);this.bus.gain.setTargetAtTime(this.level(),a.currentTime,.6);}catch(e){}
     clearInterval(this.timer);this.timer=setInterval(()=>this.tick(),120);},
   stop(){if(!this.on)return;this.on=false;clearInterval(this.timer);const a=AC;if(this.bus&&a)try{this.bus.gain.setTargetAtTime(0,a.currentTime,.3);}catch(e){}},
-  tick(){const a=AC;if(!a||!this.on)return;
-    while(this.next<a.currentTime+.6){const sg=SONGS[this.song],spb=60/sg.b;
-      if(this.i>=sg.m.length){this.song=(this.song+1)%SONGS.length;S.rot.bgm=this.song;this.i=0;this.bar=0;this.next+=spb*3;continue;}
-      const [n,beats]=sg.m[this.i],t=this.next;
-      if(n)bell(this.bus,mf(n+12),t,beats*spb,.5);
-      const pos=sg.m.slice(0,this.i).reduce((x,y)=>x+y[1],0);
-      if(Math.abs(pos%2)<1e-6){const root=sg.ch[Math.floor(pos/4)%sg.ch.length];bell(this.bus,mf(root),t,2*spb,.34);bell(this.bus,mf(root+7),t+spb,spb,.18);}
-      this.next+=beats*spb;this.i++;}}
+  restart(){this.stop();if(S.set.music)setTimeout(()=>this.start(),450);},
+  tick(hz){const a=AC;if(!a||!this.on)return;hz=hz||a.currentTime+.6;const G=this.genki()&&this.sg.k;
+    for(let guard=0;guard<400;guard++){const sg=this.sg,spb=this.spb;
+      const tm=this.mi<sg.m.length?this.t0+this.mt*spb:Infinity,tb=G&&this.bi<this.L*2?this.t0+this.bi*spb/2:(!G&&this.bi<Math.ceil(this.L/2)?this.t0+this.bi*2*spb:Infinity);
+      if(tm===Infinity&&tb===Infinity){this.song=(this.song+1)%this.list.length;S.rot[this.key()]=this.song;this.load(this.t0+(this.L+(G?1:3))*spb);return this.tick(hz);}
+      if(Math.min(tm,tb)>hz)break;
+      if(tm<=tb){const [n,d]=sg.m[this.mi];
+        if(n){if(G){pluck(this.bus,mf(n+12),tm,d*spb*.92,.34,'square',3000);bell(this.bus,mf(n+24),tm,d*spb,.1);}else bell(this.bus,mf(n+12),tm,d*spb,.5);}
+        this.mt+=d;this.mi++;}
+      else{G?this.beat(this.bi,tb):this.calm(this.bi,tb);this.bi++;}}},
+  calm(i,t){const sg=this.sg,spb=this.spb,root=sg.ch[Math.floor(i/2)%sg.ch.length];bell(this.bus,mf(root),t,2*spb,.34);bell(this.bus,mf(root+7),t+spb,spb,.18);},
+  beat(h,t){const sg=this.sg,spb=this.spb,half=h%2,b=h>>1,cs=sg.cs||2,r=sg.hr[Math.min(sg.hr.length-1,Math.floor(b/cs))],minor=r===9||r===2,root=48+(sg.k-60)+(r>6?r-12:r);
+    if(b>=this.L-1){if(!half){drum(this.bus,'k',t);[0,minor?3:4,7,12].forEach(x=>pluck(this.bus,mf(root+12+x),t,spb*1.6,.08,'square',2000));pluck(this.bus,mf(root),t,spb*1.6,.3,'square',700);}return;}
+    if(!half){drum(this.bus,b%2?'s':'k',t);pluck(this.bus,mf(root+(b%4===2?12:0)),t,spb*.42,.2,'square',800);}
+    else{drum(this.bus,'h',t);if(b%2===0)drum(this.bus,'k',t);[0,minor?3:4,7].forEach(x=>pluck(this.bus,mf(root+12+x),t,spb*.2,.07,'square',2200));}}
 };
 function musicFor(screen){if(screen==='quiet')BGM.stop();else if(S.set.music)BGM.start();}
 let lastEnc=0;
@@ -764,7 +829,13 @@ function bestVoice(){const vs=jaVoices();if(!vs.length)return null;
   const sc=v=>(/premium|プレミアム/i.test(v.name)?8:0)+(/enhanced|拡張/i.test(v.name)?6:0)+(/o-ren|kyoko/i.test(v.name)?2:0)+(v.localService?1:0);
   return vs.slice().sort((a,b)=>sc(b)-sc(a))[0];}
 /* say(): resolves when the utterance has finished (or right away when the voice is off), so game flow can wait for it instead of cutting it short */
-function say(text,o){o=o||{};
+/* よみの なおし：音声が読みまちがえる ことばを 読みに おきかえ、ひらがなの 助詞「は・へ」を「わ・え」に する
+   （「は」「へ」の すぐあとが 空白・句読点・文の おわりの ときだけ。「はは」の ような ことばは そのまま） */
+const YOMI=[['古池','ふるいけ'],['開くと','ひらくと'],['開いて','ひらいて'],['空いている','あいている'],['菜の花','なのはな'],['名月','めいげつ']];
+function yomi(t){t=String(t);for(const [a,b] of YOMI)t=t.split(a).join(b);
+  return t.replace(/([ぁ-ゖァ-ヺー一-龯々])([はへ])(?=[\s、。？！?!」）]|$)/g,(m,p,c)=>p+(p==='は'||p==='わ'?c:c==='は'?'わ':'え'));}
+function say(text,o){o=o||{};if(text)text=yomi(text);
+  if(TEST&&text)(window.__said=window.__said||[]).push(String(text));
   if(!S.set.voice||!text||!('speechSynthesis' in window)||(TEST&&window.__fast))return Promise.resolve();
   const my=++sayGen;
   return new Promise(res=>{let fin=false,tm=0;const end=()=>{if(fin)return;fin=true;clearTimeout(tm);res();};
@@ -849,7 +920,7 @@ const PIC={maze:'🐵',diff:'🔍',puzzle:'🧩',search:'👀',shadow:'🐇',con
   ehon:'📖',nazo:'❓',zukan:'🦖',english:'🔤',kokoro:'💗',map:'🗾',kencho:'🏯',flag:'🎌',sekai:'🌍',season:'🌸'};
 const GLYPH={kana:'あ',katakana:'ア',kanji:'山',num:'123'};
 /* 版と、こんかい 足したもの（おとな向け画面の いちばん下に 出る）。公開の たびに 書きかえる */
-const VER='2026年12月（第8版）',NEWS='こんかい：見た目を作り直しました（たねちゃん、タイルの絵、紙ふぶき、段の表示）。';
+const VER='2026年12月（第9版）',NEWS='こんかい：読み上げの読みまちがい（ふるいけや、助詞の「は」など）を直し、音楽に「げんき（ダンス風）」を加えました。';
 /* さいきん 足した あそび。いちども あそんで いない あいだ「あたらしい」の しるしが つく */
 const NEWG=['sugoroku','reversi','shogi','ishitori'];
 const SECPIC={'あそぶ':['🎈','kana'],'もじ・かず':['✏️','num'],'ひらめき':['✨','puzzle'],'かんがえる':['💡','diff'],'しる・よむ':['📚','maze']};
@@ -1586,8 +1657,9 @@ function renderParent(){
       h('p',{class:'p-small'},'声がぎこちないときは、iPhone・iPadの「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」→「日本語」で、「拡張」や「プレミアム」と付いた声をダウンロードしてみてください。ここの一覧に出てくれば選べます。'),
       h('div',{class:'p-row'},'こえの トーン',seg('tone',[['soft','やさしく'],['plain','ふつう']],test)),
       h('div',{class:'p-row'},'こうか音',seg('sound',[[true,'あり'],[false,'なし']]))),
-    h('div',null,h('h3',null,'おんがく（オルゴールの音で、きらきらぼし・メリーさんのひつじ などの昔からの曲が小さく流れます。声の間は音量を下げます）'),
+    h('div',null,h('h3',null,'おんがく（「げんき」はドラムとベースの入ったダンス風で、自作の曲と、アルプスいちまんじゃく・きらきらぼし などの昔からの曲。「しずか」はオルゴールの音。声の間は音量を下げます）'),
       h('div',{class:'p-row'},'おんがく',seg('music',[[true,'あり'],[false,'なし']],v=>{if(v)BGM.start();else BGM.stop();})),
+      h('div',{class:'p-row'},'きょくの かんじ',seg('mstyle',[['genki','げんき'],['shizuka','しずか']],()=>BGM.restart())),
       h('div',{class:'p-row'},'おおきさ',seg('musicVol',[[.3,'ちいさめ'],[.5,'ふつう'],[.8,'おおきめ']],()=>{BGM.setDuck(1);}))),
     h('div',null,h('h3',null,'よびかた（ほめるときに ときどき名前で呼びます。空欄なら呼びません。この端末の中だけに保存）'),nickIn),
     h('div',null,h('h3',null,'にほんちず：おうちの都道府県（その地方から始めます。この端末の中だけに保存）'),sel),
@@ -1640,7 +1712,14 @@ function renderOkaeri(){rollDay();const D=S.day,card=$('#okaeriCard'),ups=Object
 }
 $('#btnOkaeri').onclick=()=>{renderOkaeri();$('#okaeri').hidden=false;$('#okaeriCard').scrollTop=0;};
 
-window.__tane={startGame,finishRound,startCourse,renderParent,tracer,KANA,GAMES,ORDER,get S(){return S;},get cur(){return curGame;}};
+if(TEST)window.__renderBGM=async(style,secs,from)=>{const old=AC,oldS=S.set.mstyle,ctx=new OfflineAudioContext(1,44100*secs,44100);
+  S.set.mstyle=style;AC=ctx;BGM.bus=null;BGM.on=false;BGM.duck=1;const sv=S.set.music;S.set.music=true;const k=BGM.key(),r0=S.rot[k];S.rot[k]=from||0;
+  BGM.ensure=function(){if(!this.bus){this.bus=ctx.createGain();this.bus.gain.value=BGM.level();this.bus.connect(ctx.destination);}return ctx;};
+  BGM.on=true;BGM.list=BGM.list0();BGM.song=(from||0)%BGM.list.length;BGM.ensure();BGM.load(.2);BGM.tick(secs);BGM.on=false;
+  const buf=await ctx.startRendering();AC=old;BGM.bus=null;S.set.mstyle=oldS;S.set.music=sv;S.rot[k]=r0;delete BGM.ensure;
+  const d=buf.getChannelData(0);let pk=0;for(const v of d)pk=Math.max(pk,Math.abs(v));const n=d.length,o=new Int16Array(n),g=pk>0?.9/pk:1;for(let i=0;i<n;i++)o[i]=Math.max(-1,Math.min(1,d[i]*g))*32767;
+  let bin='';const u=new Uint8Array(o.buffer);for(let i=0;i<u.length;i+=32768)bin+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return {pk,b64:btoa(bin)};};
+window.__tane={GENKI,harmonize,startGame,finishRound,startCourse,renderParent,tracer,KANA,GAMES,ORDER,get S(){return S;},get cur(){return curGame;}};
 })();
 </script>
 </body>

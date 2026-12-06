@@ -2,9 +2,10 @@
 #   python3 dev/test.py                 … 全あそび・全段（数分かかる。120秒で切られる環境では分けて実行）
 #   python3 dev/test.py keisan ookii    … 指定したあそびだけ・全段
 #   python3 dev/test.py --quick         … 全あそびの 1段目・まんなか・いちばん上 だけ
+#   --said を付けると、読み上げた文を dev/said.json に書き出す
 # 最後の行が「runs N bad 0」なら合格。bad が1つでもあれば公開しない。
 # めいろ・まちがいさがし・パズルは自動では解けないので、エラーが出ないことだけを見る。
-import asyncio,sys,os
+import asyncio,sys,os,json
 from playwright.async_api import async_playwright
 D=os.path.dirname(os.path.abspath(__file__))
 SOLVE="""async(args)=>{const [id,lv,reps,lim]=args;const T=window.__tane;const out=[];
@@ -51,6 +52,8 @@ async def main():
                     if g in skip:
                         if r['err']: bad+=1;print('ERR',g,lv,r)
                     elif not r['ok']: bad+=1;print('FAIL',g,lv,r)
+        if '--said' in args:  # 読み上げた文を dev/said.json に書き出す（読み間違いの点検用）
+            json.dump(await pg.evaluate('()=>window.__said||[]'),open(os.path.join(D,'said.json'),'w',encoding='utf-8'),ensure_ascii=False)
         if errs: bad+=len(errs);print('\n'.join(errs[:20]))
         print('runs',tot,'bad',bad)
         await b.close()
