@@ -36,14 +36,14 @@ function ask(api,opts,right,mk,cls,col){
   return new Promise(res=>{let miss=0,lock=false;
     foot.replaceChildren(h('div',{class:'choices'+(col?' col':'')},opts.map(o=>{const b=h('button',{class:'choice '+(cls||''),type:'button'},mk?mk(o):String(o));
       if(TEST&&o===right)b.dataset.r=1;
-      b.onclick=()=>{if(lock)return;if(o===right){lock=true;b.classList.add('right');markSeen(right);res(miss);}else{miss++;b.classList.add('wrong');b.disabled=true;sfx.no();}};
+      b.onclick=()=>{if(lock)return;if(o===right){lock=true;b.classList.add('right');markSeen(right);res(miss);}else{if(!miss)redoKeep(api,'ask',{st:[...stage.childNodes].map(n=>n.cloneNode(true)),opts:opts.slice(),right,mk,cls,col});miss++;b.classList.add('wrong');b.disabled=true;sfx.no();}};
       return b;})));});
 }
 function cards(api,q,opts,right,mk,cols){
   return new Promise(res=>{let miss=0,lock=false;
     const grid=h('div',{class:'qa-o',style:`--n:${cols||opts.length}`},opts.map(o=>{const b=h('button',{class:'ocard',type:'button'},mk(o));
       if(TEST&&o===right)b.dataset.r=1;
-      b.onclick=()=>{if(lock)return;if(o===right){lock=true;b.classList.add('right');markSeen(right);res(miss);}else{miss++;b.classList.add('wrong');b.disabled=true;sfx.no();}};
+      b.onclick=()=>{if(lock)return;if(o===right){lock=true;b.classList.add('right');markSeen(right);res(miss);}else{if(!miss)redoKeep(api,'cards',{q:cloneQ(q),opts:opts.slice(),right,mk,cols});miss++;b.classList.add('wrong');b.disabled=true;sfx.no();}};
       return b;}));
     if(!q&&opts.length===3)grid.classList.add('n3');
     stage.replaceChildren(h('div',{class:'qa'+(q?'':' solo')},q?h('div',{class:'qa-q'},q):null,grid));foot.replaceChildren();});
