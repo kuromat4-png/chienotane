@@ -461,6 +461,8 @@ function openMenu(){
 $('#mClose').onclick=()=>{$('#menu').hidden=true;if(ended&&mode){enter(mode);armTimer();}};
 $('#mHome').onclick=()=>{$('#menu').hidden=true;goStart();};
 
+/* 電波の ない ところでも 開ける ように（しくみは 1つ上の フォルダの sw.js） */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{navigator.serviceWorker.register('../sw.js').catch(()=>{});});
 })();
 </script>
 </body>

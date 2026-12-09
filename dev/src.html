@@ -536,6 +536,77 @@ svg.jmap{width:100%;height:100%;overflow:hidden;background:#DDEEF7;border-radius
 #doneTane{position:absolute;width:min(24vw,17vh,108px);right:max(2%,calc(50% - 190px));bottom:-6px}
 #doneUp{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:var(--sun);color:var(--ink);font-size:clamp(15px,4.2vw,19px);font-weight:900;box-shadow:0 3px 0 #D2A51F;animation:pop .4s .5s ease-out both}
 .overlay#done{background:rgba(244,246,238,.97);background:radial-gradient(120% 70% at 50% 0,rgba(221,239,243,.98),rgba(244,246,238,.98) 70%)}
+/* ===== 第13版 ===== */
+.screen:not([hidden]){animation:scr .22s ease-out}
+@keyframes scr{from{opacity:0}to{opacity:1}}
+.secnav{position:sticky;top:-12px;z-index:6;display:flex;gap:6px;margin:0 -16px;padding:8px 16px;background:rgba(244,246,238,.94);box-shadow:0 2px 0 var(--line)}
+.secnav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 5px;border-radius:12px;background:var(--c);background:color-mix(in srgb,var(--c) 22%,#fff);box-shadow:0 3px 0 color-mix(in srgb,var(--c) 55%,#fff)}
+.secnav button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--c)}
+.secnav .emo{font-size:22px;line-height:1}
+.secnav small{font-size:clamp(10px,2.9vw,14px);font-weight:900;white-space:nowrap}
+.ocard.hintme{animation:hintme 1s ease-in-out infinite;box-shadow:0 4px 0 var(--c),0 0 0 4px var(--sun)}
+@keyframes hintme{50%{transform:scale(1.05)}}
+.yj-info{margin:0;font-size:13px;font-weight:700;color:var(--ink-soft);min-height:1em;text-align:center}
+.yj{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:100%}
+.yj-board{position:relative;width:min(94cqw,52cqh);aspect-ratio:1/1;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);gap:4px;flex:none}
+.yj-c{background:#fff;border-radius:10px;display:grid;place-items:center;box-shadow:0 2px 0 var(--line);font-size:calc(min(94cqw,52cqh)/var(--n)*.56);line-height:1;min-width:0;min-height:0;overflow:hidden}
+.yj-c.hint{background:#FFF6D6;box-shadow:0 2px 0 #D2A51F}
+.yj-me{position:absolute;width:calc(100%/var(--n));height:calc(100%/var(--n));padding:1%;transition:left .28s ease,top .28s ease;pointer-events:none;display:grid;place-items:center}
+.yj-me svg{width:92%!important}
+.yj-prog{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:38px;max-width:100%}
+.yj-prog i{width:clamp(26px,7.4cqw,38px);height:clamp(26px,7.4cqw,38px);border-radius:8px;border:2px dashed var(--line);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:clamp(16px,5cqw,24px);line-height:1}
+.yj-prog i.on{border:0;background:var(--c);color:#fff}
+.yj-prog i.cur{outline:3px solid var(--sun);outline-offset:1px}
+.yj-pad{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.yj-k{width:clamp(48px,13cqw,64px);height:clamp(48px,13cqw,64px);border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--c);font-weight:900;font-size:clamp(24px,7cqw,34px);line-height:1}
+.yj-k:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c)}
+.yj-k.del{font-size:clamp(13px,3.8cqw,17px);box-shadow:0 4px 0 var(--line)}
+.yj-go{min-height:clamp(48px,13cqw,64px);padding:0 18px}
+.yj-side{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+@container (min-aspect-ratio:13/10){.yj{flex-direction:row;gap:28px}.yj-board{width:min(56cqw,94cqh)}.yj-c{font-size:calc(min(56cqw,94cqh)/var(--n)*.56)}.yj-side{max-width:38cqw}}
+.hf{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:100%}
+.hf-svg{max-width:100%;max-height:calc(100% - 26px);aspect-ratio:var(--ar,1);touch-action:none;flex:1;min-height:0}
+.hf-c{fill:#fff;stroke:var(--line);stroke-width:3}
+.hf-c.on{fill:color-mix(in srgb,var(--c) 22%,#fff)}
+.hf-line{stroke:var(--c);opacity:.85}
+.hf-head{fill:#fff;stroke:var(--c);stroke-width:6}
+.hf-num{font-family:var(--f-kaku);font-size:26px;font-weight:900;fill:var(--good)}
+.nb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:100%;height:100%}
+.nb-board{width:min(92cqw,60cqh);aspect-ratio:1/1;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);gap:5px;flex:none}
+.nb-c{background:#fff;border-radius:10px;display:grid;place-items:center;box-shadow:0 2px 0 var(--line);font-size:calc(min(92cqw,60cqh)/var(--n)*.58);line-height:1;min-width:0;min-height:0}
+.nb-board.box{gap:4px;padding:5px;border-radius:14px;background:var(--ink-soft)}
+.nb-board.box .nb-c{border-radius:6px;box-shadow:none}
+.nb-c.alt{background:#E6F0D6}
+.nb-c.cur{box-shadow:0 0 0 4px var(--sun);animation:hintme 1.2s ease-in-out infinite}
+.nb-c.look{background:#FFF6D6}
+.nb-c.put .emo{animation:pop .3s ease-out}
+.nb-q{font-family:var(--f-kaku);font-weight:900;color:var(--ink-soft);font-size:.7em}
+.nb-tray{display:flex;gap:10px;justify-content:center}
+.nb-b{width:clamp(56px,19cqw,92px);aspect-ratio:1/1;border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--c);font-size:clamp(34px,12cqw,56px);line-height:1;display:grid;place-items:center}
+.nb-b:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c)}
+@container (min-aspect-ratio:13/10){.nb{flex-direction:row;gap:28px}.nb-board{width:min(60cqw,94cqh)}.nb-c{font-size:calc(min(60cqw,94cqh)/var(--n)*.58)}.nb-tray{display:grid;grid-template-columns:repeat(2,auto)}.nb-b{width:clamp(56px,11cqw,96px);font-size:clamp(34px,7cqw,60px)}}
+.ss-svg{max-height:100%}
+.tz{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:100%}
+.tz-m,.tz-d{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:0;min-width:0}
+.tz-m,.tz-d{flex:none}
+.tz small{font-size:12px;font-weight:900;color:var(--ink-soft)}
+.tz-svg{background:#fff;border-radius:14px;box-shadow:0 3px 0 var(--line);flex:none;aspect-ratio:1/1;width:min(30cqh,56cqw)}
+.tz-svg.draw{width:min(54cqh,92cqw)}
+.tz-svg.draw{touch-action:none;box-shadow:0 4px 0 var(--c)}
+.tz-dot{fill:var(--ink)}
+.tz-svg.draw .tz-dot{r:11}
+.tz-dot.sel{fill:var(--go);r:17}
+.tz-l{stroke:var(--ink);stroke-width:12}
+.tz-svg.draw .tz-l{stroke:var(--c)}
+.tz-svg.draw .tz-l.bad{stroke:var(--good);opacity:.6}
+.tz-svg.draw .tz-l.hint{stroke:var(--line);stroke-width:10}
+@container (min-aspect-ratio:11/10){.tz{flex-direction:row;gap:18px}.tz-svg{width:min(36cqw,70cqh)}.tz-svg.draw{width:min(50cqw,88cqh)}}
+.ks-q{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:100%}
+.ks-q .ks-svg{height:min(100%,40cqw);width:auto;aspect-ratio:1/1}
+.ks-sign{font-size:clamp(24px,8cqw,44px);font-weight:900;color:var(--ink-soft)}
+.ks-bg{fill:#fff;stroke:var(--line);stroke-width:4}
+.ks-g{stroke:var(--line);stroke-width:3}
+.ks-svg.opt .ks-bg{stroke:none;fill:none}
 /* ===== 第12版 ===== */
 .top{gap:8px;min-width:0}
 .top .logo{margin-right:auto}
@@ -777,10 +848,16 @@ const GAMES={
   sugoroku:{name:'すごろく',max:4,up:2,col:'num'},
   reversi:{name:'リバーシ',max:4,up:2,col:'puzzle'},
   shogi:{name:'ミニしょうぎ',max:4,up:2,col:'maze'},
-  ishitori:{name:'いしとり（いご）',max:4,up:2,col:'clock'}
+  ishitori:{name:'いしとり（いご）',max:4,up:2,col:'clock'},
+  yajirushi:{name:'やじるしめいろ',max:8,up:2,col:'maze'},
+  hitofude:{name:'ひとふでがき',max:8,up:2,col:'clock'},
+  narabe:{name:'ならべパズル',max:6,up:2,col:'puzzle'},
+  seesaw:{name:'シーソー',max:8,up:2,col:'num'},
+  tenzu:{name:'てんずけい',max:7,up:2,col:'kana'},
+  kasane:{name:'かさねる',max:6,up:2,col:'diff'}
 };
-const SECTIONS=[['あそぶ',['maze','diff','puzzle','search','shadow','connect','nurie','gakki']],['もじ・かず',['kana','katakana','kanji','unpitsu','word','num','keisan','tenframe','sugoroku','ookii','clock','dokei','money','joshi','kazoe']],['ひらめき',['flash','dots','memory','recite','esp']],
-  ['かんがえる',['shape','origami','pattern','compare','position','group','suiri','sankaku','reversi','shogi','ishitori','story']],['しる・よむ',['ehon','nazo','zukan','english','kokoro','seikatsu','map','kencho','flag','sekai','season']]];
+const SECTIONS=[['あそぶ',['maze','yajirushi','hitofude','diff','puzzle','search','shadow','connect','nurie','gakki']],['もじ・かず',['kana','katakana','kanji','unpitsu','word','num','keisan','tenframe','sugoroku','ookii','clock','dokei','money','joshi','kazoe']],['ひらめき',['flash','dots','memory','recite','esp']],
+  ['かんがえる',['shape','origami','pattern','compare','position','group','suiri','seesaw','narabe','kasane','tenzu','sankaku','reversi','shogi','ishitori','story']],['しる・よむ',['ehon','nazo','zukan','english','kokoro','seikatsu','map','kencho','flag','sekai','season']]];
 const ORDER=SECTIONS.flatMap(x=>x[1]);
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function newDay(){return{d:today(),rounds:0,flowers:0,plays:{},ups:{},perfect:0,ms:0,first:{}};}
@@ -1031,12 +1108,12 @@ const PIC={maze:'🐵',diff:'🔍',puzzle:'🧩',search:'👀',shadow:'🐇',con
   unpitsu:'✍️',word:'💬',keisan:'➕',tenframe:'🔟',sugoroku:'🎲',ookii:'💯',clock:'🕒',dokei:'⏰',money:'💰',joshi:'📝',kazoe:'🖐️',
   flash:'🎴',dots:'🐞',memory:'🧠',recite:'🎤',esp:'🔮',
   shape:'🔷',origami:'🦢',pattern:'🚦',compare:'⚖️',position:'📍',group:'🧺',suiri:'🕵️',sankaku:'🔺',reversi:'⚫',shogi:'♟️',ishitori:'⚪',story:'📚',
-  ehon:'📖',nazo:'❓',zukan:'🦖',english:'🔤',kokoro:'💗',seikatsu:'🪥',map:'🗾',kencho:'🏯',flag:'🎌',sekai:'🌍',season:'🌸'};
+  ehon:'📖',nazo:'❓',zukan:'🦖',english:'🔤',kokoro:'💗',seikatsu:'🪥',yajirushi:'🕹️',hitofude:'🐞',narabe:'🎯',seesaw:'🏋️',tenzu:'📐',kasane:'🥪',map:'🗾',kencho:'🏯',flag:'🎌',sekai:'🌍',season:'🌸'};
 const GLYPH={kana:'あ',katakana:'ア',kanji:'山',num:'123'};
 /* 版と、こんかい 足したもの（おとな向け画面の いちばん下に 出る）。公開の たびに 書きかえる */
-const VER='2026年12月（第12版）',NEWS='こんかい：段が上がると星がたまって たねちゃんが育ち、きせかえが届くようにしました。全問正解のあとに上の段へ挑戦できる「とびきゅう」、むずかしかったあそびの復習、分野ごとの進み具合も加えました。';
+const VER='2026年12月（第13版）',NEWS='こんかい：あたらしい あそび6種（やじるしめいろ・ひとふでがき・ならべパズル・シーソー・てんずけい・かさねる）、まちがいが続いたときのヒント、あそびを探しやすい目次、電波のない所でも開ける仕組みを加えました。';
 /* さいきん 足した あそび。いちども あそんで いない あいだ「あたらしい」の しるしが つく */
-const NEWG=['seikatsu'];
+const NEWG=['yajirushi','hitofude','narabe','seesaw','tenzu','kasane'];
 const SECPIC={'あそぶ':['🎈','kana'],'もじ・かず':['✏️','num'],'ひらめき':['✨','puzzle'],'かんがえる':['💡','diff'],'しる・よむ':['📚','maze']};
 function tileEl(id,fn){return h('button',{class:'tile',type:'button','data-g':id,style:`--c:var(--c-${GAMES[id].col})`,onclick:fn},
   h('span',{class:'paper'},GLYPH[id]?h('span',{class:'glyph'},GLYPH[id]):h('span',{class:'pic emo'},PIC[id]||'❔'),h('i',{class:'lvchip',hidden:''}),h('i',{class:'newchip',hidden:''},'あたらしい')),h('span',{class:'name'},GAMES[id].name));}
@@ -1044,6 +1121,8 @@ function tileMarks(root){for(const t of (root||document).querySelectorAll('.tile
   const isNew=NEWG.includes(id)&&!S.total[id];nc.hidden=!isNew;lc.hidden=isNew||g.max<=1||!S.total[id];lc.textContent=S.lv[id]>=g.max?'👑':S.lv[id];lc.classList.toggle('top',S.lv[id]>=g.max);}}
 function buildTiles(){
   const box=$('#tiles');box.replaceChildren();
+  /* もくじ：区分けへ とぶ ボタン。スクロールしても 上に のこる */
+  box.append(h('nav',{class:'secnav','aria-label':'もくじ'},SECTIONS.map((sec,i)=>h('button',{type:'button',style:`--c:var(--c-${(SECPIC[sec[0]]||['⭐','kana'])[1]})`,onclick:()=>{const t=box.querySelectorAll('.sec')[i];if(t){sfx.tick();$('#home').scrollTo({top:t.offsetTop-64,behavior:'smooth'});}}},h('span',{class:'emo'},(SECPIC[sec[0]]||['⭐'])[0]),h('small',null,sec[0])))));
   for(const sec of SECTIONS)box.append(h('section',{class:'sec'},h('h2',null,h('span',{class:'sec-ic emo',style:`--c:var(--c-${(SECPIC[sec[0]]||['⭐','kana'])[1]})`},(SECPIC[sec[0]]||['⭐'])[0]),sec[0]),h('div',{class:'tiles'},sec[1].map(id=>tileEl(id,()=>startGame(id))))));
 }
 /* たねちゃん（このアプリの あんないやく）。mood: ''=ふつう / 'joy'=よろこぶ */
@@ -1184,7 +1263,7 @@ function goHome(){freeCanvases();gen++;hush();curGame=null;if(S.set.music)BGM.st
 /* ---- きょうの10ぷん ---- */
 function leastPlayed(ids){let best=[],min=1e9;for(const id of ids){const n=S.total[id]||0;if(n<min){min=n;best=[id];}else if(n===min)best.push(id);}return pick(best);}
 function startCourse(){rollDay();let c=S.day.course;if(!c||!c.i)say(withName('さあ、きょうの10分、いっしょにはじめよう！'));
-  if(!c||c.i>=c.steps.length){const G=[['shape','origami','pattern','compare','position','sankaku'],['group','word','story','nazo','seikatsu'],
+  if(!c||c.i>=c.steps.length){const G=[['shape','origami','pattern','compare','position','sankaku','seesaw','narabe','kasane','tenzu'],['group','word','story','nazo','seikatsu'],
       ['map','flag','season','kokoro','english','sekai','kencho','kazoe'],['kana','num','clock','money','unpitsu','keisan','ookii','katakana','kanji','suiri','tenframe','dokei','joshi']];
     c=S.day.course={i:0,steps:['flash','dots','memory',...G.map(leastPlayed),'recite','free']};
     /* 復習：3回以上まちがえた あそびは、つぎの日 以降の「きょうの10ぷん」に 1つ 入れる（日をあけて もういちど やると 身につく） */
@@ -1198,7 +1277,7 @@ function renderCdots(){const el=$('#cdots'),c=S.day.course,on=!!(curOpts&&curOpt
   if(on)c.steps.forEach((_,i)=>el.append(h('i',{class:i<c.i?'on':i===c.i?'cur':''})));}
 function showFree(){gen++;hush();curGame=null;curOpts={course:true};backTo=null;$('#done').hidden=true;show('play');$('#play').style.setProperty('--c','var(--ink)');renderCdots();
   promptEl.textContent='すきな あそびを えらぼう';lastSay='好きな遊びを選ぼう';say(lastSay);
-  stage.replaceChildren(h('div',{class:'freepick'},shuffle(['maze','diff','puzzle','search','shadow','connect','nurie']).slice(0,3).map(id=>tileEl(id,()=>startGame(id,{course:true})))));tileMarks(stage);foot.replaceChildren();}
+  stage.replaceChildren(h('div',{class:'freepick'},shuffle(['maze','diff','puzzle','search','shadow','connect','nurie','yajirushi','hitofude']).slice(0,3).map(id=>tileEl(id,()=>startGame(id,{course:true})))));tileMarks(stage);foot.replaceChildren();}
 $('#tane').onclick=()=>{const el=$('#tane'),m=pick(TANE_SAY);el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop');sfx.tick();say(m[1]);
   const g=$('#growMsg'),keep=g.textContent;g.textContent=m[0];clearTimeout(g._t);g._t=setTimeout(()=>{if(!$('#home').hidden)renderHome();else g.textContent=keep;},2200);};
 const CHEER=['せいかい！よく みて いたね','そうそう、そのとおり！','ぴんぽーん！','よく かんがえたね！','やったね！','せいかい！'];
@@ -1870,7 +1949,7 @@ function clockSet(api){
 }
 
 /*MORE*/
-const IMPL={sugoroku:gameSugoroku,reversi:gameReversi,shogi:gameShogi,ishitori:gameIshitori,kazoe:gameKazoe,joshi:gameJoshi,sekai:gameSekai,kencho:gameKencho,dokei:gameDokei,tenframe:gameTenframe,sankaku:gameSankaku,esp:gameEsp,keisan:gameKeisan,ookii:gameOokii,katakana:gameKatakana,kanji:gameKanji,suiri:gameSuiri,origami:gameOrigami,nazo:gameNazo,unpitsu:gameUnpitsu,english:gameEnglish,kokoro:gameKokoro,seikatsu:gameSeikatsu,gakki:gameGakki,search:gameSearch,shadow:gameShadow,connect:gameConnect,nurie:gameNurie,money:gameMoney,position:gamePosition,zukan:gameZukan,ehon:gameEhon,maze:gameMaze,diff:gameDiff,puzzle:gamePuzzle,kana:gameKana,num:gameNum,clock:gameClock,word:gameWord,flash:gameFlash,dots:gameDots,memory:gameMemory,recite:gameRecite,
+const IMPL={yajirushi:gameYajirushi,hitofude:gameHitofude,narabe:gameNarabe,seesaw:gameSeesaw,tenzu:gameTenzu,kasane:gameKasane,sugoroku:gameSugoroku,reversi:gameReversi,shogi:gameShogi,ishitori:gameIshitori,kazoe:gameKazoe,joshi:gameJoshi,sekai:gameSekai,kencho:gameKencho,dokei:gameDokei,tenframe:gameTenframe,sankaku:gameSankaku,esp:gameEsp,keisan:gameKeisan,ookii:gameOokii,katakana:gameKatakana,kanji:gameKanji,suiri:gameSuiri,origami:gameOrigami,nazo:gameNazo,unpitsu:gameUnpitsu,english:gameEnglish,kokoro:gameKokoro,seikatsu:gameSeikatsu,gakki:gameGakki,search:gameSearch,shadow:gameShadow,connect:gameConnect,nurie:gameNurie,money:gameMoney,position:gamePosition,zukan:gameZukan,ehon:gameEhon,maze:gameMaze,diff:gameDiff,puzzle:gamePuzzle,kana:gameKana,num:gameNum,clock:gameClock,word:gameWord,flash:gameFlash,dots:gameDots,memory:gameMemory,recite:gameRecite,
   shape:gameShape,pattern:gamePattern,compare:gameCompare,group:gameGroup,story:gameStory,map:gameMap,flag:gameFlag,season:gameSeason};
 
 /* ---------- おとなメニュー ---------- */
@@ -1970,8 +2049,8 @@ const HOMEPLAY=[[['keisan','ookii','num','kazoe','tenframe','sugoroku'],['おや
  [['clock','dokei'],['出かける前に「長い針が6になったら出るよ」と、時計を一緒に見る','寝る時刻・起きる時刻を、本人に時計で読んでもらう']],
  [['money'],['買い物で10円玉や100円玉を数えて払ってもらう','おもちゃのお店ごっこで、品物に値段をつけて売り買いする']],
  [['kana','katakana','kanji','unpitsu','word','joshi'],['車の中で しりとりをする','絵本の題名を、指でなぞりながら一緒に読む','買い物リストを、本人に ひらがなで1つ書いてもらう']],
- [['shape','sankaku','origami','puzzle','pattern','position','connect'],['折り紙を一緒に1つ折る','積み木で親が作った形を、そっくりまねして作ってもらう','家の中で「さんかく」「まる」の物を探しっこする']],
- [['compare','group','suiri','nazo','diff','search','maze','shadow'],['洗濯物を「パパの」「ママの」と仲間分けしてもらう','「重いのはどっち？」と、2つの物を手で持ちくらべる','なぞなぞを1つ出し合う']],
+ [['shape','sankaku','origami','puzzle','pattern','position','connect','tenzu','kasane'],['折り紙を一緒に1つ折る','積み木で親が作った形を、そっくりまねして作ってもらう','家の中で「さんかく」「まる」の物を探しっこする']],
+ [['compare','group','suiri','nazo','diff','search','maze','shadow','seesaw','narabe','yajirushi','hitofude'],['洗濯物を「パパの」「ママの」と仲間分けしてもらう','「重いのはどっち？」と、2つの物を手で持ちくらべる','なぞなぞを1つ出し合う']],
  [['map','kencho','flag','sekai'],['天気予報やニュースに出た県・国を、地図や地球儀で一緒に探す','食べ物の産地（みかん・りんご など）が何県か、一緒に見てみる']],
  [['season','zukan','ehon','story','english'],['散歩で季節の花・虫・鳥を1つ見つけて、名前を言い合う','寝る前に、今日読んだお話の続きを本人に考えてもらう']],
  [['flash','dots','memory','recite'],['買い物の品を3つ覚えてもらい、お店で思い出してもらう','トランプの神経衰弱を少ない枚数で1回']],
@@ -2010,6 +2089,8 @@ function renderOkaeri(){rollDay();const D=S.day,card=$('#okaeriCard'),ups=Object
 }
 $('#btnOkaeri').onclick=()=>{renderOkaeri();$('#okaeri').hidden=false;$('#okaeriCard').scrollTop=0;};
 
+/* 電波の ない ところでも 開ける ように、sw.js が ページを 端末に 控える。つながる ときは いつも 新しい ほうを 使う */
+if(!TEST&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
 if(TEST)window.__renderBGM=async(style,secs,from)=>{const old=AC,oldS=S.set.mstyle,ctx=new OfflineAudioContext(1,44100*secs,44100);
   S.set.mstyle=style;AC=ctx;BGM.bus=null;BGM.on=false;BGM.duck=1;const sv=S.set.music;S.set.music=true;const k=BGM.key(),r0=S.rot[k];S.rot[k]=from||0;
   BGM.ensure=function(){if(!this.bus){this.bus=ctx.createGain();this.bus.gain.value=BGM.level();this.bus.connect(ctx.destination);}return ctx;};
